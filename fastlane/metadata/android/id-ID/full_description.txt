@@ -1,0 +1,10 @@
+mpv-android adalah pemutar video untuk Android berbasis <a href="https://github.com/mpv-player/mpv">libmpv</a>.
+
+Fitur:
+* Dekode video perangkat keras dan perangkat lunak
+* Navigasi/lompat waktu berbasis gestur, kontrol volume/kecerahan, dan lainnya
+* Dukungan libass untuk subtitel bergaya
+* Dukungan subtitel sekunder (atau ganda)
+* Setelan video tingkat lanjut (interpolasi, debanding, scaler, ...)
+* Putar streaming jaringan dengan fungsi "Buka URL"
+* Mendukung pemutaran di latar belakang, Picture-in-Picture, dan input papan ketik
