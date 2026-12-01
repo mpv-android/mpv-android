@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:installLocation="auto">
 
     <uses-feature
@@ -13,19 +14,25 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Android 13+ (API 33): runtime notification permission for background playback -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:resizeableActivity="true"
         android:requestLegacyExternalStorage="true"
         android:preserveLegacyExternalStorage="true"
         android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/mpv_launcher_icon"
         android:roundIcon="@mipmap/mpv_launcher_icon"
         android:banner="@mipmap/ic_banner"
         android:label="@string/mpv_activity"
         android:appCategory="video"
-        android:localeConfig="@xml/locales_config">
+        android:localeConfig="@xml/locales_config"
+        tools:targetApi="36">
 
         <!-- Multi-window support on some devices -->
         <meta-data android:name="com.samsung.android.sdk.multiwindow.enable"
@@ -232,6 +239,7 @@
             android:theme="@style/AppTheme.Preference"
             android:parentActivityName=".MainActivity"
             android:launchMode="singleTop"
+            android:exported="false"
             android:label="@string/title_activity_settings" />
 
         <activity
@@ -239,6 +247,7 @@
             android:theme="@style/AppTheme.Preference"
             android:parentActivityName=".preferences.PreferenceActivity"
             android:launchMode="singleTop"
+            android:exported="false"
             android:label="@string/pref_header_about_mpv" />
 
         <service

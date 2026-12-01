@@ -2,8 +2,7 @@ package `is`.xyz.mpv
 
 import android.content.Context
 import android.os.Build
-import android.os.Environment
-import android.preference.PreferenceManager
+import androidx.preference.PreferenceManager
 import android.util.AttributeSet
 import android.util.Log
 import android.view.*
@@ -104,7 +103,8 @@ internal class MPVView(context: Context, attrs: AttributeSet) : BaseMPVView(cont
         MPVLib.setOptionString("demuxer-max-bytes", "${cacheMegs * 1024 * 1024}")
         MPVLib.setOptionString("demuxer-max-back-bytes", "${cacheMegs * 1024 * 1024}")
         //
-        val screenshotDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+        // Scoped-storage safe screenshot directory (Android 10+)
+        val screenshotDir = Compat.getScreenshotDirectory(context)
         screenshotDir.mkdirs()
         MPVLib.setOptionString("screenshot-directory", screenshotDir.path)
     }

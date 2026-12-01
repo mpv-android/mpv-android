@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Data extraction rules for Android 12+ (API 31+) -->
+<!-- Controls what is included in cloud backup and device-to-device transfer -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="is.xyz.mpv_preferences.xml" />
+        <include domain="file" path="mpv.conf" />
+        <include domain="file" path="input.conf" />
+        <include domain="file" path="cacert.pem" />
+        <include domain="file" path="fonts.conf" />
+        <exclude domain="file" path="cache/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="is.xyz.mpv_preferences.xml" />
+        <include domain="file" path="mpv.conf" />
+        <include domain="file" path="input.conf" />
+        <include domain="file" path="cacert.pem" />
+        <include domain="file" path="fonts.conf" />
+        <exclude domain="file" path="cache/" />
+    </device-transfer>
+</data-extraction-rules>

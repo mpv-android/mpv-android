@@ -22,7 +22,7 @@ import android.util.Log
 import android.media.AudioManager
 import android.net.Uri
 import android.os.*
-import android.preference.PreferenceManager.getDefaultSharedPreferences
+import androidx.preference.PreferenceManager.getDefaultSharedPreferences
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.util.DisplayMetrics
@@ -251,12 +251,24 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     // Activity lifetime
 
+    // Android 13+ notification permission for background playback
+    private val notificationPermissionLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { /* granted or denied */ }
+
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
+        // Edge-to-edge for Android 15+ (must be before setContentView)
+        Compat.setupEdgeToEdge(this)
 
         // Do these here and not in MainActivity because mpv can be launched from a file browser
         Utils.copyAssets(this)
         BackgroundPlaybackService.createNotificationChannel(this)
+
+        // Request notification permission on Android 13+ (needed for background playback notification)
+        if (Compat.isAndroid13OrHigher() && !Compat.hasNotificationPermission(this)) {
+            notificationPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
 
         binding = PlayerBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -273,8 +285,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         readSettings()
         onConfigurationChanged(resources.configuration)
         run {
-            // edge-to-edge & immersive mode
-            WindowCompat.setDecorFitsSystemWindows(window, false)
+            // edge-to-edge & immersive mode (already set via Compat.setupEdgeToEdge)
             val insetsController = WindowCompat.getInsetsController(window, window.decorView)
             insetsController.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -1588,7 +1599,16 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
     }
 
-    private var activityResultCallbacks: MutableMap<Int, ActivityResultCallback> = mutableMapOf()
+    // Modern Activity Result API (replaces deprecated startActivityForResult/onActivityResult)
+    // Works on all Android versions via AndroidX Activity 1.6+
+    private var pendingFilePickerCallback: ActivityResultCallback? = null
+    private val filePickerLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        pendingFilePickerCallback?.invoke(result.resultCode, result.data)
+        pendingFilePickerCallback = null
+    }
+
     private fun openFilePickerFor(requestCode: Int, title: String, skip: Int?, callback: ActivityResultCallback) {
         val intent = Intent(this, FilePickerActivity::class.java)
         intent.putExtra("title", title)
@@ -1599,16 +1619,11 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (path.startsWith('/'))
             intent.putExtra("default_path", File(path).parent)
 
-        activityResultCallbacks[requestCode] = callback
-        startActivityForResult(intent, requestCode)
+        pendingFilePickerCallback = callback
+        filePickerLauncher.launch(intent)
     }
     private fun openFilePickerFor(requestCode: Int, @StringRes titleRes: Int, callback: ActivityResultCallback) {
         openFilePickerFor(requestCode, getString(titleRes), null, callback)
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        activityResultCallbacks.remove(requestCode)?.invoke(resultCode, data)
     }
 
     private fun refreshUi() {

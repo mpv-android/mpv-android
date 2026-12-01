@@ -115,10 +115,18 @@ class BackgroundPlaybackService : Service(), MPVLib.EventObserver {
         return builder.build()
     }
 
-    @SuppressLint("NotificationPermission") // not required for foreground service
     private fun refreshNotification() {
+        // Android 13+ requires POST_NOTIFICATIONS for notifications.
+        // Foreground service notifications are exempt from the permission check
+        // for the initial startForeground() call, but subsequent notify() calls
+        // may be blocked if permission is denied. We check gracefully.
         val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.notify(NOTIFICATION_ID, buildNotification())
+        try {
+            notificationManager.notify(NOTIFICATION_ID, buildNotification())
+        } catch (e: SecurityException) {
+            // Permission denied on Android 13+ - service continues without notification update
+            Log.w(TAG, "Notification permission denied, skipping notification update", e)
+        }
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
@@ -130,13 +138,9 @@ class BackgroundPlaybackService : Service(), MPVLib.EventObserver {
         thumbnailHandler.postDelayed(thumbnailRunnable, THUMB_DELAY)
 
         // create notification and turn this into a "foreground service"
-
+        // Android 14+ requires explicit foreground service type (declared in manifest)
         val notification = buildNotification()
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
-        } else {
-            0
-        }
+        val type = Compat.getForegroundServiceType()
         ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, type)
 
         return START_NOT_STICKY // Android can't restart this service on its own
