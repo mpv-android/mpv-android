@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
-    <string name="label_share_intent">Esita mpv-is</string>
+    <string name="mpv_activity">MRPL</string>
+    <string name="label_share_intent">Esita MRPL</string>
     <string name="title_activity_settings">Sätted</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">Katkesta</string>

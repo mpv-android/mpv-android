@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
-    <string name="label_share_intent">Play in mpv</string>
+    <string name="mpv_activity">MRPL</string>
+    <string name="label_share_intent">Play in MRPL</string>
     <string name="title_activity_settings">Settings</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">Cancel</string>
@@ -94,7 +94,7 @@
     <string name="pref_header_advanced">Advanced</string>
     <string name="pref_header_advanced_summary"></string>
 
-    <string name="pref_header_about_mpv">About mpv</string>
+    <string name="pref_header_about_mpv">About MRPL</string>
     <string name="pref_header_about_mpv_summary"></string>
 
     <string name="pref_default_file_manager_path_title">Default file manager path</string>
@@ -200,7 +200,7 @@
     <string name="pref_edit_mpv_conf_message">You can directly edit mpv\'s configuration here.</string>
 
     <string name="pref_edit_input_conf">Edit input.conf</string>
-    <string name="pref_edit_input_conf_message">You can edit input.conf here, this is mainly useful for TV remotes and keyboards.\n\nImportant: mpv-android has some hardcoded keys which can\'t be redefined here, e.g. \'j\' to cycle subtitles.</string>
+    <string name="pref_edit_input_conf_message">You can edit input.conf here, this is mainly useful for TV remotes and keyboards.\n\nImportant: MRPL has some hardcoded keys which can\'t be redefined here, e.g. \'j\' to cycle subtitles.</string>
 
     <!-- Strings used in Settings dialog preferences -->
     <string name="scaler_filter">Filter function</string>

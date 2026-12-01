@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
-    <string name="label_share_intent">Открыть в mpv</string>
+    <string name="mpv_activity">MRPL</string>
+    <string name="label_share_intent">Открыть в MRPL</string>
     <string name="title_activity_settings">Настройки</string>
     <string name="dialog_cancel">Отмена</string>
     <string name="dialog_save">Сохранить</string>
@@ -71,7 +71,7 @@
     <string name="pref_header_gestures">Жесты</string>
     <string name="pref_header_developer">Для разработчиков</string>
     <string name="pref_header_advanced">Дополнительные</string>
-    <string name="pref_header_about_mpv">О приложении mpv</string>
+    <string name="pref_header_about_mpv">О приложении MRPL</string>
 
     <string name="pref_default_file_manager_path_title">Путь файлового менеджера по умолчанию</string>
 

@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources>
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
-    <string name="label_share_intent">使用 mpv 播放</string>
+    <string name="mpv_activity">MRPL</string>
+    <string name="label_share_intent">使用 MRPL 播放</string>
     <string name="title_activity_settings">設定</string>
     <string name="dialog_ok">確定</string>
     <string name="dialog_cancel">取消</string>
@@ -91,7 +91,7 @@
     <string name="pref_header_advanced">進階</string>
     <string name="pref_header_advanced_summary"></string>
 
-    <string name="pref_header_about_mpv">關於 mpv</string>
+    <string name="pref_header_about_mpv">關於 MRPL</string>
     <string name="pref_header_about_mpv_summary"></string>
 
     <string name="pref_default_file_manager_path_title">預設檔案管理員路徑</string>

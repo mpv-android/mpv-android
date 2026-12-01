@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
-    <string name="label_share_intent">Odtwarzaj w mpv</string>
+    <string name="mpv_activity">MRPL</string>
+    <string name="label_share_intent">Odtwarzaj w MRPL</string>
     <string name="title_activity_settings">Ustawienia</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">Anuluj</string>
@@ -91,7 +91,7 @@
     <string name="pref_header_advanced">Zaawansowane</string>
     <string name="pref_header_advanced_summary"></string>
 
-    <string name="pref_header_about_mpv">Informacje o mpv</string>
+    <string name="pref_header_about_mpv">Informacje o MRPL</string>
     <string name="pref_header_about_mpv_summary"></string>
 
     <string name="pref_default_file_manager_path_title">Domyślna ścieżka menedżera plików</string>
