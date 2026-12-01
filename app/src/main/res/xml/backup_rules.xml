@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup rules for Android 12+ (API 31+) fullBackupContent -->
+<!-- mpv-android stores user settings (SharedPreferences) and mpv.conf/input.conf -->
+<!-- We include preferences but exclude cache and temporary files -->
+<full-backup-content>
+    <!-- Include SharedPreferences (settings) -->
+    <include domain="sharedpref" path="is.xyz.mpv_preferences.xml" />
+    <!-- Include app files (mpv.conf, input.conf, cacert.pem, fonts.conf) -->
+    <include domain="file" path="mpv.conf" />
+    <include domain="file" path="input.conf" />
+    <include domain="file" path="cacert.pem" />
+    <include domain="file" path="fonts.conf" />
+    <!-- Exclude cache (thumbnails, font cache) -->
+    <exclude domain="file" path="cache/" />
+    <exclude domain="database" path="." />
+</full-backup-content>

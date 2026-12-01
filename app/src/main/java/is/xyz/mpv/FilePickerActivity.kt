@@ -7,8 +7,7 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.os.Environment
-import android.preference.PreferenceManager
+import androidx.preference.PreferenceManager
 import android.util.Log
 import android.view.*
 import android.widget.PopupMenu
@@ -43,6 +42,8 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(null)
+        // Edge-to-edge for Android 15+ (must be before setContentView)
+        Compat.setupEdgeToEdge(this)
         Log.v(TAG, "FilePickerActivity: created")
 
         setContentView(R.layout.activity_filepicker)
@@ -138,7 +139,7 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
         when (item.itemId) {
             R.id.action_external_storage -> {
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
-                    val path = Environment.getExternalStorageDirectory()
+                    val path = Compat.getPrimaryExternalStorageDirectory(this)
                     fragment!!.goToDir(path) // attempt to do something useful
                     return true
                 }
@@ -207,7 +208,7 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
         if (defaultPathStr.isNullOrEmpty()) {
             // TODO: rework or remove this setting
             defaultPathStr = sharedPrefs.getString("default_file_manager_path",
-                Environment.getExternalStorageDirectory().path)
+                Compat.getPrimaryExternalStorageDirectory(this).path)
         }
         val defaultPath = File(defaultPathStr!!)
 

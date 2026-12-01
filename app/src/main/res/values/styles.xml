@@ -15,8 +15,12 @@
     </style>
 
     <style name="FilePickerThemeSpecial" parent="FilePickerTheme">
-        <!-- used to draw behind navigation bar -->
-        <item name="android:windowTranslucentNavigation">true</item>
+        <!-- Edge-to-edge: transparent navigation bar for all Android versions -->
+        <!-- windowTranslucentNavigation is deprecated on Android 15+; use transparent bars instead -->
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 
     <style name="FilePickerTheme.AlertDialog" parent="Theme.AppCompat.Dialog.Alert">
@@ -24,14 +28,19 @@
         <item name="colorPrimaryDark">@color/primary_dark</item>
     </style>
 
-    <!-- theme for player UI -->
+    <!-- theme for player UI - edge-to-edge compatible with Android 15+ enforcement -->
     <style name="AppTheme" parent="Theme.AppCompat.Light">
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
-        <item name="android:windowTranslucentNavigation">true</item>
-        <item name="android:windowTranslucentStatus">true</item>
+        <!-- Edge-to-edge: transparent system bars (replaces deprecated windowTranslucent*) -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:windowBackground">#000000</item>
+        <!-- Android 12+ splash screen: use system splash with our background -->
+        <item name="android:windowSplashScreenBackground">#000000</item>
     </style>
 
     <!-- theme for preferences -->
