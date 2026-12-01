@@ -6,7 +6,7 @@
 
 <resources>
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
+    <string name="mpv_activity">MRPL</string>
     <string name="title_activity_settings">Innstillinger</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">Avbryt</string>

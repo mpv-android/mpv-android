@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity">ام‌پی‌وی</string>
-    <string name="label_share_intent">پخش در ام‌پی‌وی</string>
+    <string name="mpv_activity">MRPL</string>
+    <string name="label_share_intent">پخش در MRPL</string>
     <string name="title_activity_settings">تنظیمات</string>
     <string name="dialog_ok">قبول</string>
     <string name="dialog_cancel">لغو</string>
@@ -91,7 +91,7 @@
     <string name="pref_header_advanced">پیشرفته</string>
     <string name="pref_header_advanced_summary"></string>
 
-    <string name="pref_header_about_mpv">دربارهٔ ام‌پی‌وی</string>
+    <string name="pref_header_about_mpv">دربارهٔ MRPL</string>
     <string name="pref_header_about_mpv_summary"></string>
 
     <string name="pref_default_file_manager_path_title">مسیر پیش‌گزیدهٔ مدیر پرونده</string>

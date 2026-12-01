@@ -3,7 +3,7 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
+    <string name="mpv_activity">MRPL</string>
     <string name="title_activity_settings">Ayarlar</string>
     <string name="dialog_ok">Tamam</string>
     <string name="dialog_cancel">İptal</string>

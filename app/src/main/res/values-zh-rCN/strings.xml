@@ -3,8 +3,8 @@
      them to be changed based on the locale and options. -->
 <resources>
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
-    <string name="label_share_intent">在 mpv 中播放</string>
+    <string name="mpv_activity">MRPL</string>
+    <string name="label_share_intent">在 MRPL 中播放</string>
     <string name="title_activity_settings">设置</string>
     <string name="dialog_ok">确定</string>
     <string name="dialog_cancel">取消</string>
@@ -176,7 +176,7 @@
     <!-- File picker -->
     <string name="nnf_name">名称</string>
     <string name="nnf_permission_external_write_denied">未被准许访问文件系统权限</string>
-    <string name="pref_header_about_mpv">关于 mpv</string>
+    <string name="pref_header_about_mpv">关于 MRPL</string>
     <string name="pref_material_you_theming_title">Material You</string>
     <string name="pref_remember_brightness_summary">启动播放器时恢复上次设定的屏幕亮度。</string>
     <string name="pref_new_intent_replace_title">立即播放新文件</string>
