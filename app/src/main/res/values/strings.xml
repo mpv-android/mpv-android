@@ -121,6 +121,9 @@
     <string name="pref_save_position_title">Save position on quit</string>
     <string name="pref_save_position_summary">Remember current playback position on exit. When the same file is played again mpv will seek to the previous position.</string>
 
+    <string name="pref_save_position_on_pause_title">Save position on pause</string>
+    <string name="pref_save_position_on_pause_summary">Remember playback position while paused. The saved position is cleared when playback resumes.</string>
+
     <string name="pref_remember_brightness_title">Remember screen brightness</string>
     <string name="pref_remember_brightness_summary">Restore previously set screen brightness at player startup.</string>
 
