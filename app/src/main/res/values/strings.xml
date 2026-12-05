@@ -16,6 +16,7 @@
     <string name="dialog_reset">Reset</string>
     <string name="track_audio">Audio</string>
     <string name="track_subs">Subs</string> <!-- short for "Subtitles" -->
+    <string name="track_video">Video</string>
     <string name="track_off">Off</string>
     <string name="track_primary">Primary</string>
     <string name="track_secondary">Secondary</string>
@@ -32,6 +33,7 @@
     <string name="ui_chapter">%1$s (%2$s)</string>
     <string name="ui_track">#%d</string>
     <string name="ui_track_text">#%1$d: %2$s</string>
+    <string name="ui_track_switch">%1$s: %2$s</string>
     <string name="ui_track_title_lang">#%1$d: %2$s (%3$s)</string>
     <string name="format_fixed_number" translatable="false">%.0f</string>
     <string name="format_seconds">%.1f s</string>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Intent specification</title>
+	<title>Intent specification — MRPL</title>
 	<link href="default.css" rel="stylesheet">
 </head>
 <body>
 	<h2 id="intent">Intent</h2>
 
-	<p>You can use an intent to directly launch the player of mpv-android.</p>
+	<p>You can use an intent to directly launch the MRPL player.</p>
 
 	<p>package: <code>is.xyz.mpv</code><br>
 	action: <code>android.intent.action.VIEW</code></p>
@@ -66,7 +66,7 @@ startActivity(intent)</pre>
 
 	<h2 id="result-intent">Result Intent</h2>
 
-	<p>Once the activity exits mpv-android will deliver a result intent back to the invoker.<br>
+	<p>Once the activity exits MRPL will deliver a result intent back to the invoker.<br>
 	action: <code>is.xyz.mpv.MPVActivity.result</code><br>
 	code:</p>
 	<ul>

@@ -1,4 +1,4 @@
-mpv-android 是基于 <a href="https://github.com/mpv-player/mpv">libmpv</a> 的 Android 视频播放器。
+MRPL 是基于 <a href="https://github.com/mpv-player/mpv">libmpv</a> 的 Android 视频播放器。
 
 功能：
 * 硬件和软件视频解码

@@ -1,8 +1,10 @@
-# mpv for Android
+# MRPL for Android
 
-[![Build Status](https://github.com/mpv-android/mpv-android/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/mpv-android/mpv-android/actions/workflows/build.yml)
+[![Build Status](https://github.com/malkbaty7-sketch/MRPL-android/actions/workflows/build.yml/badge.svg)](https://github.com/malkbaty7-sketch/MRPL-android/actions/workflows/build.yml)
 
-mpv-android is a video player for Android based on [libmpv](https://github.com/mpv-player/mpv).
+MRPL is a video and audio player for Android based on [libmpv](https://github.com/mpv-player/mpv).
+It is a fork of [mpv-android](https://github.com/mpv-android/mpv-android) with its own branding,
+an Arabic interface and further improvements.
 
 ## Features
 
@@ -13,10 +15,11 @@ mpv-android is a video player for Android based on [libmpv](https://github.com/m
 * High-quality rendering with advanced settings (scalers, debanding, interpolation, ...)
 * Play network streams with the "Open URL" function
 * Background playback, Picture-in-Picture, keyboard input supported
+* Full Arabic localization (25 locales in total)
 
 ### Library?
 
-mpv-android is **not** a library/module (AAR) you can import into your app.
+MRPL is **not** a library/module (AAR) you can import into your app.
 
 If you'd like to use libmpv in your app you can use our code as inspiration.
 The important parts are [`MPVLib`](app/src/main/java/is/xyz/mpv/MPVLib.kt), [`BaseMPVView`](app/src/main/java/is/xyz/mpv/BaseMPVView.kt) and the [native code](app/src/main/jni/).
@@ -24,16 +27,15 @@ Native code is built by [these scripts](buildscripts/).
 
 ## Downloads
 
-You can download mpv-android from the [Releases section](https://github.com/mpv-android/mpv-android/releases) or
+Release builds are published in the [Releases section](https://github.com/malkbaty7-sketch/MRPL-android/releases).
 
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=is.xyz.mpv)
-
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/is.xyz.mpv)
-
-**Note**: Android TV is supported, but only available on F-Droid or by installing the APK manually.
+**Note**: Android TV is supported. Install the APK manually since the fork is not distributed
+through Google Play or F-Droid.
 
 ## Building from source
 
 Take a look at the [README](buildscripts/README.md) inside the `buildscripts` directory.
+Note that the native libraries (`libmpv`, FFmpeg, ...) are not part of this repository, so a full
+build requires running `buildscripts/buildall.sh` first.
 
-Some other documentation can be found at this [link](http://mpv-android.github.io/mpv-android/).
+Some other documentation can be found in the [`docs`](docs/index.html) directory.

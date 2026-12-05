@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Arabic localization for MRPL (is.xyz.mpv).
+    Keep this file in sync with res/values/strings.xml whenever new strings are added.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Simple strings. -->
+    <string name="mpv_activity">MRPL</string>
+    <string name="label_share_intent">التشغيل في MRPL</string>
+    <string name="title_activity_settings">الإعدادات</string>
+    <string name="dialog_ok">موافق</string>
+    <string name="dialog_cancel">إلغاء</string>
+    <string name="dialog_save">حفظ</string>
+    <string name="dialog_yes">نعم</string>
+    <string name="dialog_no">لا</string>
+    <string name="dialog_prev">السابق</string>
+    <string name="dialog_next">التالي</string>
+    <string name="dialog_reset">إعادة ضبط</string>
+    <string name="track_audio">الصوت</string>
+    <string name="track_subs">الترجمة</string>
+    <string name="track_video">الفيديو</string>
+    <string name="track_off">إيقاف</string>
+    <string name="track_primary">أساسي</string>
+    <string name="track_secondary">ثانوي</string>
+    <string name="btn_play">تشغيل</string>
+    <string name="btn_pause">إيقاف مؤقت</string>
+    <string name="btn_plus" translatable="false">+</string>
+    <string name="btn_minus" translatable="false">-</string>
+    <string name="ui_volume">الصوت: %d%%</string>
+    <string name="ui_brightness">السطوع: %d%%</string>
+    <string name="ui_seek_distance">%1$s\n[%2$s]</string>
+    <string name="ui_fps">%.3f إطار/ثانية</string>
+    <string name="ui_speed">%.2fx</string>
+    <string name="ui_chapter_fallback">الفصل %1$d (%2$s)</string>
+    <string name="ui_chapter">%1$s (%2$s)</string>
+    <string name="ui_track">#%d</string>
+    <string name="ui_track_text">#%1$d: %2$s</string>
+    <string name="ui_track_switch">%1$s: %2$s</string>
+    <string name="ui_track_title_lang">#%1$d: %2$s (%3$s)</string>
+    <string name="format_fixed_number" translatable="false">%.0f</string>
+    <string name="format_seconds">%.1f ث</string>
+
+    <!-- Less simple strings -->
+    <string name="title_speed_dialog">سرعة التشغيل</string>
+    <string name="error_no_file">لم يتم تمرير أي ملف، سيتم الخروج</string>
+    <string name="unsaved_changes">تغييرات غير محفوظة</string>
+    <string name="notice_file_appended">تمت إضافة الملفات إلى قائمة التشغيل</string>
+    <string name="notice_file_play">جارٍ بدء تشغيل الملفات</string>
+    <string name="exit_warning_playlist">بقي %d عنصرًا في قائمة التشغيل.\nهل تريد الخروج فعلًا؟</string>
+    <string name="contrast">التباين</string>
+    <string name="video_brightness">سطوع الفيديو</string>
+    <string name="gamma">جاما</string>
+    <string name="saturation">التشبّع</string>
+    <string name="aspect_ratio">نسبة العرض</string>
+    <string name="audio_delay">تأخير الصوت</string>
+    <string name="sub_delay">تأخير الترجمة</string>
+    <string name="notice_show_all_files">عرض كل الملفات</string>
+    <string name="notice_show_media_files">عرض ملفات الوسائط فقط</string>
+    <string name="option_remember_choice">تذكّر اختياري في التشغيل التالي</string>
+    <string name="uri_invalid_protocol">بروتوكول غير صالح</string>
+
+    <!-- Action buttons -->
+    <string name="switch_orientation">تبديل الاتجاه</string>
+    <string name="open_external_audio">فتح صوت خارجي…</string>
+    <string name="open_external_sub">فتح ترجمة خارجية…</string>
+    <string name="advanced_menu">خيارات متقدمة…</string>
+    <string name="resume_bg_playback">التشغيل في الخلفية</string>
+    <string name="toggle_stats">إظهار/إخفاء الإحصاءات</string>
+    <string name="chapter_button">الفصول</string>
+    <string name="sub_seek_button">التنقّل حسب الترجمة</string>
+    <string name="file_picker_old">مستكشف الملفات\n(الطريقة القديمة)</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_playlist">قائمة التشغيل</string>
+    <string name="action_open_url">فتح رابط</string>
+    <string name="action_open_doc">فتح مستند</string>
+    <string name="action_open_doc_tree">فتح مجلد</string>
+    <string name="action_pick_file">اختيار ملف</string>
+    <string name="action_pick_file_old">اختيار ملف (قديم)</string>
+    <string name="action_external_storage">التخزين الخارجي</string>
+    <string name="action_toggle_filter">تبديل التصفية</string>
+
+    <!-- Strings related to Settings -->
+    <string name="pref_header_general">عام</string>
+    <string name="pref_header_general_summary"></string>
+
+    <string name="pref_header_video">الفيديو</string>
+    <string name="pref_header_video_summary"></string>
+
+    <string name="pref_header_ui">واجهة المستخدم</string>
+    <string name="pref_header_ui_summary"></string>
+
+    <string name="pref_header_gestures">إيماءات اللمس</string>
+    <string name="pref_header_gestures_summary"></string>
+
+    <string name="pref_header_developer">المطوّر</string>
+    <string name="pref_header_developer_summary"></string>
+
+    <string name="pref_header_advanced">متقدم</string>
+    <string name="pref_header_advanced_summary"></string>
+
+    <string name="pref_header_about_mpv">حول MRPL</string>
+    <string name="pref_header_about_mpv_summary"></string>
+
+    <string name="pref_default_file_manager_path_title">مسار مدير الملفات الافتراضي</string>
+    <string name="pref_default_file_manager_path_summary" translatable="false">%s</string>
+
+    <string name="pref_material_you_theming_title">Material You</string>
+    <string name="pref_material_you_theming_summary">استخدام الألوان الديناميكية</string>
+
+    <string name="pref_default_audio_language_title">لغة الصوت الافتراضية</string>
+    <string name="pref_default_audio_language_message">لغات الصوت التي تُختار تلقائيًا عند تشغيل فيديو يحتوي على عدة مسارات صوتية.\nيمكن استخدام رموز لغات من حرفين أو ثلاثة، ويمكن فصل عدة قيم بفاصلة.</string>
+    <string name="pref_default_audio_language_summary" translatable="false">%s</string>
+
+    <string name="pref_default_subtitle_language_title">لغة الترجمة الافتراضية</string>
+    <string name="pref_default_subtitle_language_message">لغات الترجمة التي تُختار تلقائيًا عند تشغيل فيديو يحتوي على عدة ترجمات.\nيمكن استخدام رموز لغات من حرفين أو ثلاثة، ويمكن فصل عدة قيم بفاصلة.</string>
+    <string name="pref_default_subtitle_language_summary" translatable="false">%s</string>
+
+    <string name="pref_hardware_decoding_title">فك الترميز العتادي</string>
+    <string name="pref_hardware_decoding_summary">محاولة استخدام فك الترميز العتادي قبل الرجوع إلى البرمجي. هذا أكثر كفاءة عمومًا.</string>
+
+    <string name="pref_background_play_title">التشغيل في الخلفية</string>
+    <string name="pref_background_play_summary">اختر متى يُستأنف التشغيل تلقائيًا في الخلفية.</string>
+    <string name="pref_background_play_default" translatable="false">never</string>
+
+    <string name="pref_save_position_title">حفظ الموضع عند الخروج</string>
+    <string name="pref_save_position_summary">تذكّر موضع التشغيل الحالي عند الخروج. عند تشغيل الملف نفسه مرة أخرى سينتقل MRPL إلى الموضع السابق.</string>
+
+    <string name="pref_remember_brightness_title">تذكّر سطوع الشاشة</string>
+    <string name="pref_remember_brightness_summary">استعادة سطوع الشاشة الذي ضبطته سابقًا عند بدء تشغيل المشغّل.</string>
+
+    <string name="pref_new_intent_replace_title">تشغيل الملفات الجديدة فورًا</string>
+    <string name="pref_new_intent_replace_summary">عند فتح ملفات جديدة بينما يكون MRPL في الخلفية، استبدل قائمة التشغيل الحالية بدلًا من الإضافة في نهايتها.</string>
+
+    <string name="pref_auto_rotation_title">اتجاه الشاشة</string>
+    <string name="pref_auto_rotation_summary">اختر الاتجاه الذي يشغّل به MRPL الفيديوهات الأفقية والعمودية.</string>
+    <string name="pref_auto_rotation_default" translatable="false">auto</string>
+
+    <string name="pref_display_media_title_title">عرض عنوان الوسائط (للفيديو)</string>
+    <string name="pref_display_media_title_summary">عرض عنوان الفيديو أو اسم الملف فوق أدوات التحكم. تُظهر ملفات الصوت بياناتها الوصفية دائمًا.</string>
+
+    <string name="pref_bottom_controls_title">إظهار أدوات التحكم أسفل الشاشة</string>
+
+    <string name="pref_no_ui_pause_title">متابعة التشغيل أثناء النوافذ المنبثقة</string>
+    <string name="pref_no_ui_pause_summary">متابعة التشغيل أثناء فتح النوافذ المنبثقة (مثل نافذة قائمة التشغيل).</string>
+    <string name="pref_no_ui_pause_default" translatable="false">audio-only</string>
+
+    <string name="pref_playlist_exit_warning_title">تأكيد الخروج مع قائمة تشغيل</string>
+    <string name="pref_playlist_exit_warning_summary">إظهار نافذة تأكيد قبل الخروج عند وجود قائمة تشغيل.</string>
+
+    <string name="pref_seek_gesture_smooth_title">تنقّل أكثر سلاسة</string>
+
+    <string name="pref_gesture_horiz_title">السحب الأفقي</string>
+    <string name="pref_gesture_horiz_default" translatable="false">seek</string>
+
+    <string name="pref_gesture_vert_left_title">السحب الرأسي (الجهة اليسرى)</string>
+    <string name="pref_gesture_vert_left_default" translatable="false">bright</string>
+
+    <string name="pref_gesture_vert_right_title">السحب الرأسي (الجهة اليمنى)</string>
+    <string name="pref_gesture_vert_right_default" translatable="false">volume</string>
+
+    <string name="pref_gesture_tap_left_title">النقر المزدوج (يسار)</string>
+    <string name="pref_gesture_tap_left_default" translatable="false">none</string>
+
+    <string name="pref_gesture_tap_center_title">النقر المزدوج (الوسط)</string>
+    <string name="pref_gesture_tap_center_default" translatable="false">none</string>
+
+    <string name="pref_gesture_tap_right_title">النقر المزدوج (يمين)</string>
+    <string name="pref_gesture_tap_right_default" translatable="false">none</string>
+
+    <string name="pref_gesture_custom_helptext">عند ضبط إيماءة النقر على «مخصّص» يمكن ربطها بأي أمر عبر تحرير input.conf. رموز المفاتيح هي <b>0x10001</b> (يسار)، <b>0x10002</b> (وسط)، <b>0x10003</b> (يمين).\nمثال على ربط التنقّل بمقدار 6 ثوانٍ:\n\t\t0x10003 no-osd seek 6</string>
+
+    <string name="pref_video_upscale_title">مرشّح التكبير</string>
+
+    <string name="pref_video_downscale_title">مرشّح التصغير</string>
+
+    <string name="pref_video_debanding_title">إزالة التدرّج اللوني</string>
+    <string name="pref_video_debanding_summary">اختر نمط إزالة التدرّج اللوني (Debanding).</string>
+
+    <string name="pref_video_interpolation_title">التداخل الزمني (Interpolation)</string>
+    <string name="pref_video_interpolation_message">تقليل التقطيع الناتج عن عدم تطابق معدل إطارات الفيديو مع معدل تحديث الشاشة.</string>
+    <string name="pref_video_interpolation_sync_default" translatable="false">audio</string>
+
+    <string name="pref_video_tscale_title">مرشّح التداخل الزمني</string>
+    <string name="pref_video_tscale_summary">اختر المرشّح المستخدم للتداخل على المحور الزمني (الإطارات).</string>
+    <string name="pref_video_tscale_message">تعمل هذه الإعدادات فقط عند تفعيل التداخل أعلاه.</string>
+
+    <string name="pref_video_fastdecode_title">فك ترميز منخفض الجودة</string>
+    <string name="pref_video_fastdecode_summary">مقايضة الجودة بالأداء لتشغيل أكثر سلاسة.\n<b>يقلّل الجودة بشكل كبير</b></string>
+
+    <string name="pref_ignore_audio_focus_title">تجاهل أولوية الصوت</string>
+    <string name="pref_ignore_audio_focus_summary">عدم إيقاف التشغيل أو خفض الصوت عند تشغيل تطبيقات أخرى للصوت في الوقت نفسه.</string>
+
+    <string name="pref_stats_mode_title">إظهار الإحصاءات</string>
+    <string name="pref_stats_mode_summary">اختر الإحصاءات التي تُعرض</string>
+
+    <string name="pref_gpu_debug_title">تفعيل تصحيح OpenGL</string>
+
+    <string name="pref_gpu_next_title">استخدام gpu-next</string>
+    <string name="pref_gpu_next_summary">استخدام محرّك عرض الفيديو الجديد المبني على libplacebo.</string>
+
+    <string name="pref_version_info">معلومات الإصدار</string>
+
+    <string name="pref_edit_mpv_conf">تحرير mpv.conf</string>
+    <string name="pref_edit_mpv_conf_message">يمكنك تعديل إعدادات mpv مباشرة من هنا.</string>
+
+    <string name="pref_edit_input_conf">تحرير input.conf</string>
+    <string name="pref_edit_input_conf_message">يمكنك تعديل input.conf من هنا، وهو مفيد أساسًا لريموت التلفاز ولوحة المفاتيح.\n\nمهم: لدى MRPL بعض المفاتيح المضمّنة التي لا يمكن إعادة تعريفها هنا، مثل \'j\' للتنقّل بين الترجمات.</string>
+
+    <!-- Strings used in Settings dialog preferences -->
+    <string name="scaler_filter">دالة الترشيح</string>
+    <string name="scaler_param1">المعامل 1</string>
+    <string name="scaler_param2">المعامل 2</string>
+    <string name="interpolation_switch">تفعيل التداخل</string>
+    <string name="interpolation_video_sync">تزامن الفيديو</string>
+
+    <!-- File picker -->
+    <string name="nnf_name">الاسم</string>
+    <string name="nnf_permission_external_write_denied">تم رفض إذن الوصول إلى نظام الملفات</string>
+</resources>

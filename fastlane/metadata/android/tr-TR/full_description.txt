@@ -1,4 +1,4 @@
-mpv-android, <a href="https://github.com/mpv-player/mpv">libmpv</a> tabanlı Android için bir video oynatıcısıdır.
+MRPL, <a href="https://github.com/mpv-player/mpv">libmpv</a> tabanlı Android için bir video oynatıcısıdır.
 
 Özellikler:
 * Donanımsal ve yazılımsal video kod çözümü

@@ -1,4 +1,4 @@
-mpv-android è un player video per Android basato su <a href="https://github.com/mpv-player/mpv">libmpv</a>.
+MRPL è un player video per Android basato su <a href="https://github.com/mpv-player/mpv">libmpv</a>.
 
 Caratteristiche:
 * Decodifica video hardware e software

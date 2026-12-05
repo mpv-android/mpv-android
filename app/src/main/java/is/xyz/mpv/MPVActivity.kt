@@ -1197,15 +1197,15 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         val trackPrefix = when (track_type) {
             "audio" -> getString(R.string.track_audio)
             "sub"   -> getString(R.string.track_subs)
-            "video" -> "Video"
+            "video" -> getString(R.string.track_video)
             else    -> "???"
         }
 
         val msg = if (track_id == -1) {
-            "$trackPrefix ${getString(R.string.track_off)}"
+            getString(R.string.ui_track_switch, trackPrefix, getString(R.string.track_off))
         } else {
             val trackName = player.tracks[track_type]?.firstOrNull{ it.mpvId == track_id }?.name ?: "???"
-            "$trackPrefix $trackName"
+            getString(R.string.ui_track_switch, trackPrefix, trackName)
         }
         showToast(msg, true)
     }

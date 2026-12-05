@@ -1,1 +1,1 @@
-Lightweight video player based on libmpv
+Lightweight media player powered by libmpv

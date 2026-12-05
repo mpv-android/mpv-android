@@ -1,4 +1,4 @@
-mpv-android is a video player for Android based on <a href="https://github.com/mpv-player/mpv">libmpv</a>.
+MRPL is a video and audio player for Android based on <a href="https://github.com/mpv-player/mpv">libmpv</a>.
 
 Features:
 * Hardware and software video decoding
@@ -8,3 +8,4 @@ Features:
 * Advanced video settings (interpolation, debanding, scalers, ...)
 * Play network streams with the "Open URL" function
 * Background playback, Picture-in-Picture, keyboard input supported
+* Full Arabic and English interface, Android 6 through the latest release

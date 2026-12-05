@@ -1,4 +1,4 @@
-mpv-android on meediaesitaja Androidile on <a href="https://github.com/mpv-player/mpv">libmpv</a>.
+MRPL on meediaesitaja Androidile on <a href="https://github.com/mpv-player/mpv">libmpv</a>.
 
 Funktsioonid:
 * Ristvara ja tarkvara video dekodeerimine

@@ -60,7 +60,7 @@ mpv-android is designed to work on **all Android versions from API 23 (Android 6
 
 ### 8. Per-App Language (Android 13+)
 - **Problem**: Android 13+ per-app language requires `localeConfig`.
-- **Solution**: Already present (`android:localeConfig="@xml/locales_config"` with 15 locales). No change needed.
+- **Solution**: Already present (`android:localeConfig="@xml/locales_config"` with 16 locales (incl. Arabic)). No change needed.
 
 ### 9. Splash Screen (Android 12+)
 - **Problem**: Android 12+ shows system splash screen.
