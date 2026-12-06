@@ -1255,7 +1255,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         impl.listeners = object : PlaylistDialog.Listeners {
             private fun openFilePicker(skip: Int) {
-                openFilePickerFor(RCODE_LOAD_FILE, "", skip) { result, data ->
+                openFilePickerFor(RCODE_LOAD_FILE, "", skip, true) { result, data ->
                     if (result == RESULT_OK) {
                         val path = data!!.getStringExtra("path")!!
                         MPVLib.command(arrayOf("loadfile", path, "append"))
@@ -1589,10 +1589,11 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private var activityResultCallbacks: MutableMap<Int, ActivityResultCallback> = mutableMapOf()
-    private fun openFilePickerFor(requestCode: Int, title: String, skip: Int?, callback: ActivityResultCallback) {
+    private fun openFilePickerFor(requestCode: Int, title: String, skip: Int?, allowDir: Boolean, callback: ActivityResultCallback) {
         val intent = Intent(this, FilePickerActivity::class.java)
         intent.putExtra("title", title)
         intent.putExtra("allow_document", true)
+        intent.putExtra("allow_dir", allowDir)
         skip?.let { intent.putExtra("skip", it) }
         // start file picker at directory of current file
         val path = MPVLib.getPropertyString("path") ?: ""
@@ -1603,7 +1604,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         startActivityForResult(intent, requestCode)
     }
     private fun openFilePickerFor(requestCode: Int, @StringRes titleRes: Int, callback: ActivityResultCallback) {
-        openFilePickerFor(requestCode, getString(titleRes), null, callback)
+        openFilePickerFor(requestCode, getString(titleRes), null, false, callback)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
