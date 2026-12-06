@@ -1,0 +1,1 @@
+Pemutar video ringan berbasis libmpv
