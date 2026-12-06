@@ -21,5 +21,13 @@ fi
 # since 3.6.6 mbedTLS defaults to /dev/random, which is known to block unnecessarily
 ./scripts/config.py set MBEDTLS_PLATFORM_DEV_RANDOM '"/dev/urandom"'
 
-make -j$cores no_test
-make DESTDIR="$prefix_dir" install
+# FFmpeg calls psa_crypto_init() on every TLS connection and libcurl shares one
+# RNG between connections, both from several threads. mbedTLS is only thread-safe
+# with these enabled, otherwise concurrent first opens can crash.
+./scripts/config.py set MBEDTLS_THREADING_C
+./scripts/config.py set MBEDTLS_THREADING_PTHREAD
+
+# THREADING=pthread (auto-detected from the above) would link the bundled
+# programs with -lpthread, which does not exist on Android
+make -j$cores THREADING=bionic no_test
+make THREADING=bionic DESTDIR="$prefix_dir" install
