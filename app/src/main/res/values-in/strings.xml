@@ -21,8 +21,6 @@
     <string name="track_secondary">Sekunder</string>
     <string name="btn_play">Putar</string>
     <string name="btn_pause">Jeda</string>
-    <string name="btn_plus" translatable="false">+</string>
-    <string name="btn_minus" translatable="false">-</string>
     <string name="ui_volume">Volume: %d%%</string>
     <string name="ui_brightness">Kecerahan: %d%%</string>
     <string name="ui_seek_distance">%1$s\n[%2$s]</string>
@@ -33,7 +31,6 @@
     <string name="ui_track">#%d</string>
     <string name="ui_track_text">#%1$d: %2$s</string>
     <string name="ui_track_title_lang">#%1$d: %2$s (%3$s)</string>
-    <string name="format_fixed_number" translatable="false">%.0f</string>
     <string name="format_seconds">%.1f s</string>
 
     <!-- Less simple strings -->
@@ -98,25 +95,21 @@
     <string name="pref_header_about_mpv_summary"></string>
 
     <string name="pref_default_file_manager_path_title">Lokasi pengelola file bawaan</string>
-    <string name="pref_default_file_manager_path_summary" translatable="false">%s</string>
 
     <string name="pref_material_you_theming_title">Material You</string>
     <string name="pref_material_you_theming_summary">Gunakan warna dinamis</string>
 
     <string name="pref_default_audio_language_title">Bahasa audio bawaan</string>
     <string name="pref_default_audio_language_message">Bahasa audio yang akan dipilih secara bawaan saat memutar video dengan beberapa stream audio.\nKode bahasa dua atau tiga huruf dapat digunakan. Beberapa nilai dapat dipisahkan dengan koma.</string>
-    <string name="pref_default_audio_language_summary" translatable="false">%s</string>
 
     <string name="pref_default_subtitle_language_title">Bahasa subtitel bawaan</string>
     <string name="pref_default_subtitle_language_message">Bahasa subtitel yang akan dipilih secara bawaan saat memutar video dengan beberapa subtitel.\nKode bahasa dua atau tiga huruf dapat digunakan. Beberapa nilai dapat dipisahkan dengan koma.</string>
-    <string name="pref_default_subtitle_language_summary" translatable="false">%s</string>
 
     <string name="pref_hardware_decoding_title">Dekode perangkat keras</string>
     <string name="pref_hardware_decoding_summary">Coba dekode perangkat keras sebelum beralih ke perangkat lunak. Ini umumnya lebih efisien.</string>
 
     <string name="pref_background_play_title">Pemutaran di latar belakang</string>
     <string name="pref_background_play_summary">Tentukan kapan pemutaran harus dilanjutkan secara otomatis di latar belakang.</string>
-    <string name="pref_background_play_default" translatable="false">never</string>
 
     <string name="pref_save_position_title">Simpan posisi saat keluar</string>
     <string name="pref_save_position_summary">Ingat posisi pemutaran saat ini saat keluar. Ketika file yang sama diputar lagi, mpv akan melompat ke posisi sebelumnya.</string>
@@ -129,7 +122,6 @@
 
     <string name="pref_auto_rotation_title">Orientasi layar</string>
     <string name="pref_auto_rotation_summary">Tentukan orientasi pemutaran video lanskap atau potret oleh mpv.</string>
-    <string name="pref_auto_rotation_default" translatable="false">auto</string>
 
     <string name="pref_display_media_title_title">Tampilkan judul media (video)</string>
     <string name="pref_display_media_title_summary">Tampilkan judul atau nama file video di atas kontrol. File audio akan selalu menampilkan metadatanya.</string>
@@ -138,7 +130,6 @@
 
     <string name="pref_no_ui_pause_title">Lanjutkan pemutaran saat pop-up UI terbuka</string>
     <string name="pref_no_ui_pause_summary">Lanjutkan pemutaran saat pop-up terbuka. (misalnya selama dialog daftar putar)</string>
-    <string name="pref_no_ui_pause_default" translatable="false">audio-only</string>
 
     <string name="pref_playlist_exit_warning_title">Konfirmasi keluar daftar putar</string>
     <string name="pref_playlist_exit_warning_summary">Tampilkan dialog konfirmasi sebelum keluar saat daftar putar dimuat.</string>
@@ -146,22 +137,16 @@
     <string name="pref_seek_gesture_smooth_title">Lompat posisi lebih halus</string>
 
     <string name="pref_gesture_horiz_title">Seret horizontal</string>
-    <string name="pref_gesture_horiz_default" translatable="false">seek</string>
 
     <string name="pref_gesture_vert_left_title">Seret vertikal (sisi kiri)</string>
-    <string name="pref_gesture_vert_left_default" translatable="false">bright</string>
 
     <string name="pref_gesture_vert_right_title">Seret vertikal (sisi kanan)</string>
-    <string name="pref_gesture_vert_right_default" translatable="false">volume</string>
 
     <string name="pref_gesture_tap_left_title">Ketuk dua kali (kiri)</string>
-    <string name="pref_gesture_tap_left_default" translatable="false">none</string>
 
     <string name="pref_gesture_tap_center_title">Ketuk dua kali (tengah)</string>
-    <string name="pref_gesture_tap_center_default" translatable="false">none</string>
 
     <string name="pref_gesture_tap_right_title">Ketuk dua kali (kanan)</string>
-    <string name="pref_gesture_tap_right_default" translatable="false">none</string>
 
     <string name="pref_gesture_custom_helptext">Saat gestur ketuk disetel ke \"Kustom\", Anda dapat memetakannya ke perintah apa pun dengan mengedit input.conf. Kode tombolnya adalah <b>0x10001</b> (kiri), <b>0x10002</b> (tengah), <b>0x10003</b> (kanan).\nMisalnya Anda dapat mengaturnya untuk melompat 6 detik:\n\t\t0x10003 no-osd seek 6</string>
 
@@ -174,7 +159,6 @@
 
     <string name="pref_video_interpolation_title">Interpolasi</string>
     <string name="pref_video_interpolation_message">Mengurangi efek patah-patah (judder) akibat ketidakcocokan FPS video dan laju penyegaran layar.</string>
-    <string name="pref_video_interpolation_sync_default" translatable="false">audio</string>
 
     <string name="pref_video_tscale_title">Filter interpolasi temporal</string>
     <string name="pref_video_tscale_summary">Pilih filter yang digunakan untuk menginterpolasi sumbu temporal (frame).</string>
