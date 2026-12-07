@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file contains resource definitions for displayed strings, allowing
+     them to be changed based on the locale and options. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Simple strings. -->
+    <string name="mpv_activity">mpv</string>
+    <string name="label_share_intent">mpv에서 재생</string>
+    <string name="title_activity_settings">설정</string>
+    <string name="dialog_ok">확인</string>
+    <string name="dialog_cancel">취소</string>
+    <string name="dialog_save">저장</string>
+    <string name="dialog_yes">예</string>
+    <string name="dialog_no">아니요</string>
+    <string name="dialog_prev">이전</string>
+    <string name="dialog_next">다음</string>
+    <string name="dialog_reset">초기화</string>
+    <string name="track_audio">오디오</string>
+    <string name="track_subs">자막</string> <!-- short for "Subtitles" -->
+    <string name="track_off">사용 안 함</string>
+    <string name="track_primary">주 자막</string>
+    <string name="track_secondary">보조 자막</string>
+    <string name="btn_play">재생</string>
+    <string name="btn_pause">일시 정지</string>
+    <string name="ui_volume">음량: %d%%</string>
+    <string name="ui_brightness">밝기: %d%%</string>
+    <string name="ui_seek_distance">%1$s\n[%2$s]</string>
+    <string name="ui_fps">%.3f FPS</string>
+    <string name="ui_speed">%.2f배</string>
+    <string name="ui_chapter_fallback">챕터 %1$d (%2$s)</string>
+    <string name="ui_chapter">%1$s (%2$s)</string>
+    <string name="ui_track">#%d</string>
+    <string name="ui_track_text">#%1$d: %2$s</string>
+    <string name="ui_track_title_lang">#%1$d: %2$s (%3$s)</string>
+    <string name="format_seconds">%.1f초</string>
+
+    <!-- Less simple strings -->
+    <string name="title_speed_dialog">재생 속도</string>
+    <string name="error_no_file">파일이 지정되지 않아 종료합니다.</string>
+    <string name="unsaved_changes">저장하지 않은 변경 사항</string>
+    <string name="notice_file_appended">재생 목록에 파일을 추가했습니다.</string>
+    <string name="notice_file_play">파일 재생을 시작합니다.</string>
+    <string name="exit_warning_playlist">재생 목록에 %d개의 항목이 남아 있습니다.\n정말 종료하시겠습니까?</string>
+    <string name="contrast">대비</string>
+    <string name="video_brightness">동영상 밝기</string>
+    <string name="gamma">감마</string>
+    <string name="saturation">채도</string>
+    <string name="aspect_ratio">화면 비율</string>
+    <string name="audio_delay">오디오 지연</string>
+    <string name="sub_delay">자막 지연</string>
+    <string name="notice_show_all_files">모든 파일을 표시합니다.</string>
+    <string name="notice_show_media_files">미디어 파일만 표시합니다.</string>
+    <string name="option_remember_choice">다음 실행 시에도 선택 내용 기억</string>
+    <string name="uri_invalid_protocol">잘못된 프로토콜입니다.</string>
+
+    <!-- Action buttons -->
+    <string name="switch_orientation">화면 방향 전환</string>
+    <string name="open_external_audio">외부 오디오 열기…</string>
+    <string name="open_external_sub">외부 자막 열기…</string>
+    <string name="advanced_menu">고급…</string>
+    <string name="resume_bg_playback">백그라운드에서 재생</string>
+    <string name="toggle_stats">통계 표시/숨기기</string>
+    <string name="chapter_button">챕터</string>
+    <string name="sub_seek_button">자막 단위로 이동</string>
+    <string name="file_picker_old">파일 선택기\n(기존 방식)</string>
+    <string name="action_settings">설정</string>
+    <string name="action_playlist">재생 목록</string>
+    <string name="action_open_url">URL 열기</string>
+    <string name="action_open_doc">문서 열기</string>
+    <string name="action_open_doc_tree">폴더 열기</string>
+    <string name="action_pick_file">파일 선택</string>
+    <string name="action_pick_file_old">파일 선택(기존 방식)</string>
+    <string name="action_external_storage">외부 저장소</string>
+    <string name="action_toggle_filter">필터 전환</string>
+
+    <!-- Strings related to Settings -->
+    <string name="pref_header_general">일반</string>
+    <string name="pref_header_general_summary"></string>
+
+    <string name="pref_header_video">동영상</string>
+    <string name="pref_header_video_summary"></string>
+
+    <string name="pref_header_ui">사용자 인터페이스</string>
+    <string name="pref_header_ui_summary"></string>
+
+    <string name="pref_header_gestures">터치 제스처</string>
+    <string name="pref_header_gestures_summary"></string>
+
+    <string name="pref_header_developer">개발자</string>
+    <string name="pref_header_developer_summary"></string>
+
+    <string name="pref_header_advanced">고급</string>
+    <string name="pref_header_advanced_summary"></string>
+
+    <string name="pref_header_about_mpv">mpv 정보</string>
+    <string name="pref_header_about_mpv_summary"></string>
+
+    <string name="pref_default_file_manager_path_title">파일 관리자 기본 경로</string>
+
+    <string name="pref_material_you_theming_title">Material You</string>
+    <string name="pref_material_you_theming_summary">동적 색상을 사용합니다.</string>
+
+    <string name="pref_default_audio_language_title">기본 오디오 언어</string>
+    <string name="pref_default_audio_language_message">오디오 스트림이 여러 개인 동영상을 재생할 때 기본으로 선택할 오디오 언어입니다.\n두 글자 또는 세 글자로 된 언어 코드를 사용할 수 있습니다. 여러 언어 코드는 쉼표로 구분하세요.</string>
+
+    <string name="pref_default_subtitle_language_title">기본 자막 언어</string>
+    <string name="pref_default_subtitle_language_message">자막이 여러 개인 동영상을 재생할 때 기본으로 선택할 자막 언어입니다.\n두 글자 또는 세 글자로 된 언어 코드를 사용할 수 있습니다. 여러 언어 코드는 쉼표로 구분하세요.</string>
+
+    <string name="pref_hardware_decoding_title">하드웨어 디코딩</string>
+    <string name="pref_hardware_decoding_summary">하드웨어 디코딩을 먼저 시도하고, 실패하면 소프트웨어 디코딩으로 전환합니다. 일반적으로 더 효율적입니다.</string>
+
+    <string name="pref_background_play_title">백그라운드 재생</string>
+    <string name="pref_background_play_summary">백그라운드에서 재생을 자동으로 재개할 조건을 선택하세요.</string>
+
+    <string name="pref_save_position_title">종료 시 재생 위치 저장</string>
+    <string name="pref_save_position_summary">종료 시 현재 재생 위치를 기억합니다. 같은 파일을 다시 재생하면 mpv가 이전 위치로 이동합니다.</string>
+
+    <string name="pref_remember_brightness_title">화면 밝기 기억</string>
+    <string name="pref_remember_brightness_summary">플레이어를 시작할 때 이전에 설정한 화면 밝기를 복원합니다.</string>
+
+    <string name="pref_new_intent_replace_title">새 파일 즉시 재생</string>
+    <string name="pref_new_intent_replace_summary">mpv가 백그라운드에 있는 동안 새 파일을 열면 재생 목록 끝에 추가하는 대신 현재 재생 목록을 대체합니다.</string>
+
+    <string name="pref_auto_rotation_title">화면 방향</string>
+    <string name="pref_auto_rotation_summary">가로 또는 세로 동영상을 재생할 때 사용할 화면 방향을 선택하세요.</string>
+
+    <string name="pref_display_media_title_title">미디어 제목 표시(동영상)</string>
+    <string name="pref_display_media_title_summary">재생 컨트롤 위에 동영상 제목이나 파일 이름을 표시합니다. 오디오 파일의 경우 항상 메타데이터를 표시합니다.</string>
+
+    <string name="pref_bottom_controls_title">화면 하단에 재생 컨트롤 표시</string>
+
+    <string name="pref_no_ui_pause_title">팝업 표시 중에도 재생 유지</string>
+    <string name="pref_no_ui_pause_summary">재생 목록 대화 상자 등의 팝업이 열려 있는 동안에도 재생을 계속합니다.</string>
+
+    <string name="pref_playlist_exit_warning_title">재생 목록이 있을 때 종료 확인</string>
+    <string name="pref_playlist_exit_warning_summary">재생 목록을 불러온 상태에서 앱을 종료하기 전에 확인 대화 상자를 표시합니다.</string>
+
+    <string name="pref_seek_gesture_smooth_title">부드러운 재생 위치 이동</string>
+
+    <string name="pref_gesture_horiz_title">가로 드래그</string>
+
+    <string name="pref_gesture_vert_left_title">세로 드래그(왼쪽 영역)</string>
+
+    <string name="pref_gesture_vert_right_title">세로 드래그(오른쪽 영역)</string>
+
+    <string name="pref_gesture_tap_left_title">두 번 탭(왼쪽)</string>
+
+    <string name="pref_gesture_tap_center_title">두 번 탭(가운데)</string>
+
+    <string name="pref_gesture_tap_right_title">두 번 탭(오른쪽)</string>
+
+    <string name="pref_gesture_custom_helptext">탭 제스처를 \"Custom\"(사용자 지정)으로 설정하면 input.conf를 편집하여 원하는 명령에 연결할 수 있습니다. 키 코드는 <b>0x10001</b> (왼쪽), <b>0x10002</b> (가운데), <b>0x10003</b> (오른쪽)입니다.\n예를 들어 다음과 같이 설정하면 6초 앞으로 이동합니다.\n\t\t0x10003 no-osd seek 6</string>
+
+    <string name="pref_video_upscale_title">업스케일링 필터</string>
+
+    <string name="pref_video_downscale_title">다운스케일링 필터</string>
+
+    <string name="pref_video_debanding_title">색상 밴딩 제거</string>
+    <string name="pref_video_debanding_summary">동영상의 색상 밴딩 제거 방식을 선택하세요.</string>
+
+    <string name="pref_video_interpolation_title">프레임 보간</string>
+    <string name="pref_video_interpolation_message">동영상 프레임 속도와 화면 주사율이 맞지 않아 움직임이 끊겨 보이는 현상을 줄입니다.</string>
+
+    <string name="pref_video_tscale_title">시간축 보간 필터</string>
+    <string name="pref_video_tscale_summary">시간축(프레임) 보간에 사용할 필터를 선택하세요.</string>
+    <string name="pref_video_tscale_message">이 설정은 위에서 프레임 보간을 활성화한 경우에만 적용됩니다.</string>
+
+    <string name="pref_video_fastdecode_title">동영상 저화질 디코딩</string>
+    <string name="pref_video_fastdecode_summary">화질을 낮추어 성능을 높이고 동영상을 부드럽게 재생합니다.\n<b>화질이 크게 저하됩니다.</b></string>
+
+    <string name="pref_ignore_audio_focus_title">오디오 포커스 무시</string>
+    <string name="pref_ignore_audio_focus_summary">다른 앱이 동시에 오디오를 재생해도 재생을 일시 정지하거나 음량을 줄이지 않습니다.</string>
+
+    <string name="pref_stats_mode_title">통계 표시</string>
+    <string name="pref_stats_mode_summary">표시할 통계를 선택하세요.</string>
+
+    <string name="pref_gpu_debug_title">OpenGL 디버깅 활성화</string>
+
+    <string name="pref_gpu_next_title">gpu-next 사용</string>
+    <string name="pref_gpu_next_summary">libplacebo 기반의 새로운 동영상 렌더링 백엔드를 사용합니다.</string>
+
+    <string name="pref_version_info">버전 정보</string>
+
+    <string name="pref_edit_mpv_conf">mpv.conf 편집</string>
+    <string name="pref_edit_mpv_conf_message">여기에서 mpv 설정을 직접 편집할 수 있습니다.</string>
+
+    <string name="pref_edit_input_conf">input.conf 편집</string>
+    <string name="pref_edit_input_conf_message">여기에서 input.conf를 편집할 수 있습니다. TV 리모컨이나 키보드를 사용할 때 특히 유용합니다.\n\n주의: 자막을 전환하는 \'j\' 키처럼 mpv-android에 고정된 일부 키는 여기에서 재정의할 수 없습니다.</string>
+
+    <!-- Strings used in Settings dialog preferences -->
+    <string name="scaler_filter">필터 함수</string>
+    <string name="scaler_param1">매개변수 1</string>
+    <string name="scaler_param2">매개변수 2</string>
+    <string name="interpolation_switch">프레임 보간 활성화</string>
+    <string name="interpolation_video_sync">동영상 동기화</string>
+
+    <!-- File picker -->
+    <string name="nnf_name">이름</string>
+    <string name="nnf_permission_external_write_denied">파일 시스템 접근 권한이 거부되었습니다.</string>
+</resources>
