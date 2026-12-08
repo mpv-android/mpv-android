@@ -64,7 +64,7 @@ class ConfigEditDialogPreference(
     }
 
     private fun editExternally() {
-        // keep what was typed here, the external editor opens the file on disk
+        // save first, the external editor will open an existing file
         save()
         if (!configFile.exists())
             configFile.createNewFile()
