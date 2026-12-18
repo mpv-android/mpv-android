@@ -20,12 +20,14 @@ import android.util.Log
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import androidx.core.os.BundleCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.addTextChangedListener
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import java.io.*
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -455,30 +457,24 @@ internal object Utils {
     }
 
     class OpenUrlDialog(context: Context) {
-        val builder = AlertDialog.Builder(context)
-        private val editText = EditText(builder.context)
+        val builder = MaterialAlertDialogBuilder(context)
+        private val editText = TextInputEditText(builder.context)
         private lateinit var dialog: AlertDialog
 
         init {
             editText.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
             editText.addTextChangedListener {
-                val positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                if (it.isNullOrEmpty()) {
-                    editText.error = null
-                    positiveButton.isEnabled = false
-                } else if (validate(it.toString())) {
-                    editText.error = null
-                    positiveButton.isEnabled = true
-                } else {
-                    editText.error = context.getString(R.string.uri_invalid_protocol)
-                    positiveButton.isEnabled = false
-                }
+                val ok = !it.isNullOrEmpty() && validate(it.toString())
+                editText.error = if (!it.isNullOrEmpty() && !ok) context.getString(R.string.uri_invalid_protocol) else null
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = ok
             }
-
-            builder.apply {
-                setTitle(R.string.action_open_url)
-                setView(editText)
+            val pad = convertDp(context, 24f)
+            val layout = TextInputLayout(builder.context, null, com.google.android.material.R.attr.textInputOutlinedStyle).apply {
+                hint = context.getString(R.string.open_url_hint)
+                addView(this@OpenUrlDialog.editText)
+                setPadding(pad, 0, pad, 0)
             }
+            builder.setTitle(R.string.action_open_url).setView(layout)
         }
 
         private fun validate(text: String): Boolean {

@@ -14,24 +14,27 @@ import android.view.*
 import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.util.Predicate
-import androidx.core.view.WindowCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.DynamicColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import `is`.xyz.filepicker.DocumentPickerFragment
 import `is`.xyz.filepicker.FilePickerFragment
+import `is`.xyz.mpv.databinding.ActivityFilepickerBinding
 import `is`.xyz.mpv.databinding.FragmentFilepickerChoiceBinding
 import java.io.File
 import java.io.FileFilter
 
 class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFilePickedListener {
+    private lateinit var binding: ActivityFilepickerBinding
     private var fragment: MPVFilePickerFragment? = null
     private var fragment2: MPVDocumentPickerFragment? = null
-
-    private var lastSeenInsets: WindowInsets? = null
 
     private var allowPickingDirectory = false
 
@@ -42,24 +45,19 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (PreferenceManager.getDefaultSharedPreferences(this).getBoolean("material_you_theming", false))
+            DynamicColors.applyToActivityIfAvailable(this)
         super.onCreate(null)
         Log.v(TAG, "FilePickerActivity: created")
 
-        setContentView(R.layout.activity_filepicker)
+        enableEdgeToEdge()
+        binding = ActivityFilepickerBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        setSupportActionBar(binding.toolbar)
         supportActionBar?.title = ""
-        supportActionBar?.hide()
 
         onBackPressedDispatcher.addCallback(this) {
             onBackPressedImpl()
-        }
-
-        // The basic issue we have here is this: https://stackoverflow.com/questions/31190612/
-        // Some part of the view hierarchy swallows the insets during fragment transitions
-        // and it's impossible to invoke this calculation a second time (requestApplyInsets doesn't help).
-        // For that reason I wrote this creative workaround, it works surprisingly well.
-        findViewById<View>(R.id.fragment_container_view).setOnApplyWindowInsetsListener { _, insets ->
-            lastSeenInsets = WindowInsets(insets)
-            insets
         }
 
         allowPickingDirectory = intent.getBooleanExtra("allow_dir", false)
@@ -81,6 +79,7 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
         }
 
         // Ask the user what he wants
+        binding.appBar.visibility = View.GONE
         val args = Bundle().apply {
             putString("title", intent.getStringExtra("title"))
             putBoolean("allow_document", intent.getBooleanExtra("allow_document", false))
@@ -93,12 +92,16 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
     }
 
     private fun doUiTweaks() {
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-
-        // Part 2 of the workaround: apply the insets to the recycler so it can
-        // take them into account.
         val recycler: RecyclerView = findViewById(android.R.id.list)
-        lastSeenInsets?.let { recycler.onApplyWindowInsets(lastSeenInsets) }
+        ViewCompat.setOnApplyWindowInsetsListener(recycler) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, bars.bottom)
+            insets
+        }
+        // Listener is set after the fragment view is attached (via runOnCommit),
+        // so it may miss the initial dispatch. Request insets explicitly so items
+        // don't sit under the nav bar on first open.
+        ViewCompat.requestApplyInsets(recycler)
     }
 
     private fun getFilterState(): Boolean {
@@ -145,7 +148,7 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
 
                 val vols = Utils.getStorageVolumes(this)
 
-                with (AlertDialog.Builder(this)) {
+                with (MaterialAlertDialogBuilder(this)) {
                     setItems(vols.map { it.description }.toTypedArray()) { dialog, item ->
                         val vol = vols[item]
                         with (fragment!!) {
@@ -190,7 +193,6 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
                 commit()
             }
         }
-        supportActionBar?.show()
 
         if (!FilePickerFragment.hasPermission(this, File("/"))) {
             Log.v(TAG, "FilePickerActivity: waiting for file picker permission")
@@ -270,7 +272,6 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
         Log.v(TAG, "FilePickerActivity: showing document picker at \"$root\"")
         assert(fragment2 == null)
         fragment2 = MPVDocumentPickerFragment(root)
-        supportActionBar?.show()
 
         val defaultPathStr = intent.getStringExtra("default_path")
         if (!defaultPathStr.isNullOrEmpty()) {
@@ -387,6 +388,7 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
 
             binding.message.text = requireArguments().getString("title")
             binding.fileBtn.setOnClickListener {
+                (activity as FilePickerActivity).binding.appBar.visibility = View.VISIBLE
                 removeMyself()
                 (activity as FilePickerActivity).initFilePicker()
             }

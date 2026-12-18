@@ -16,6 +16,8 @@
 
     <color name="tint_seekbar_bg">#8A8A8A</color>
 
+    <color name="splash_background">#FFFBFE</color>
+
     <!-- 12% black in LIGHT THEME -->
     <color name="nnf_light_separator_color">#1e000000</color>
     <!-- 12% white in BLACK THEME -->
