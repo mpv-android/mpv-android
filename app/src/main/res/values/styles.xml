@@ -34,6 +34,13 @@
         <item name="android:windowBackground">#000000</item>
     </style>
 
+    <style name="MainScreen" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="alertDialogTheme">@style/AppTheme.Preference.AlertDialog</item>
+        <item name="materialAlertDialogTheme">@style/AppTheme.Preference.AlertDialog</item>
+        <item name="android:windowSplashScreenBackground">?android:attr/colorBackground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+    </style>
+
     <!-- theme for preferences -->
     <style name="AppTheme.Preference" parent="Theme.Material3.DayNight">
         <item name="toolbarStyle">@style/AppTheme.Toolbar.Style</item>

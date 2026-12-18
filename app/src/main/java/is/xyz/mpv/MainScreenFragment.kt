@@ -14,9 +14,9 @@ import android.util.Log
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     private lateinit var binding: FragmentMainScreenBinding
@@ -126,14 +126,14 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     private fun showDebugMenu() {
         assert(BuildConfig.DEBUG)
         val context = requireContext()
-        with (AlertDialog.Builder(context)) {
+        with (MaterialAlertDialogBuilder(context)) {
             setItems(DEBUG_ACTIVITIES) { dialog, idx ->
                 dialog.dismiss()
                 val intent = Intent(Intent.ACTION_MAIN)
                 intent.setClassName(context, "${context.packageName}.${DEBUG_ACTIVITIES[idx]}")
                 startActivity(intent)
             }
-            create().show()
+            show()
         }
     }
 

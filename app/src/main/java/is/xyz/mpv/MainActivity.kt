@@ -1,11 +1,21 @@
 package `is`.xyz.mpv
 
+import android.content.SharedPreferences
 import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.preference.PreferenceManager
+import com.google.android.material.color.DynamicColors
 
-class MainActivity : AppCompatActivity(R.layout.activity_main) {
+class MainActivity : AppCompatActivity(R.layout.activity_main),
+    SharedPreferences.OnSharedPreferenceChangeListener {
+    private val preferences by lazy { PreferenceManager.getDefaultSharedPreferences(this) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (preferences.getBoolean("material_you_theming", false))
+            DynamicColors.applyToActivityIfAvailable(this)
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         supportActionBar?.setTitle(R.string.mpv_activity)
 
@@ -20,5 +30,17 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
                 commit()
             }
         }
+
+        preferences.registerOnSharedPreferenceChangeListener(this)
+    }
+
+    override fun onDestroy() {
+        preferences.unregisterOnSharedPreferenceChangeListener(this)
+        super.onDestroy()
+    }
+
+    override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
+        if (key == "material_you_theming")
+            recreate()
     }
 }
