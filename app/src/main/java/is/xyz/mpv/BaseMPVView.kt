@@ -28,6 +28,9 @@ abstract class BaseMPVView(context: Context, attrs: AttributeSet) : SurfaceView(
 
         /* set hardcoded options */
         postInitOptions()
+        // video is rendered through the libmpv render API; this must not be
+        // overridden by the user's mpv configuration
+        MPVLib.setOptionString("vo", "libmpv")
         // could mess up VO init before surfaceCreated() is called
         MPVLib.setOptionString("force-window", "no")
         // need to idle at least once for playFile() logic to work
@@ -55,6 +58,7 @@ abstract class BaseMPVView(context: Context, attrs: AttributeSet) : SurfaceView(
     protected abstract fun observeProperties()
 
     private var filePath: String? = null
+    private var forceWindowSet = false
 
     /**
      * Set the first file to be played once the player is ready.
@@ -63,46 +67,31 @@ abstract class BaseMPVView(context: Context, attrs: AttributeSet) : SurfaceView(
         this.filePath = filePath
     }
 
-    private var voInUse: String = "gpu"
-
-    /**
-     * Sets the VO to use.
-     * It is automatically disabled/enabled when the surface dis-/appears.
-     */
-    fun setVo(vo: String) {
-        voInUse = vo
-        MPVLib.setOptionString("vo", vo)
-    }
-
     // Surface callbacks
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-        MPVLib.setPropertyString("android-surface-size", "${width}x$height")
+        MPVLib.resizeSurface(width, height)
     }
 
     override fun surfaceCreated(holder: SurfaceHolder) {
         Log.w(TAG, "attaching surface")
         MPVLib.attachSurface(holder.surface)
         // This forces mpv to render subs/osd/whatever into our surface even if it would ordinarily not
-        MPVLib.setOptionString("force-window", "yes")
+        if (!forceWindowSet) {
+            MPVLib.setOptionString("force-window", "yes")
+            forceWindowSet = true
+        }
 
         if (filePath != null) {
             MPVLib.command(arrayOf("loadfile", filePath as String))
             filePath = null
-        } else {
-            // We disable video output when the context disappears, enable it back
-            MPVLib.setPropertyString("vo", voInUse)
         }
     }
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {
         Log.w(TAG, "detaching surface")
-        MPVLib.setPropertyString("vo", "null")
-        MPVLib.setPropertyString("force-window", "no")
-        // Note that before calling detachSurface() we need to be sure that libmpv
-        // is done using the surface.
-        // FIXME: There could be a race condition here, because I don't think
-        // setting a property will wait for VO deinit.
+        // Only detach the render surface. Do not touch mpv's vo/wid here, as
+        // switching vo at runtime makes mpv seek and flush its audio buffers.
         MPVLib.detachSurface()
     }
 
