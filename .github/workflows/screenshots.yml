@@ -1,0 +1,213 @@
+name: build-and-screenshot
+
+# Builds the app using the native libraries (libmpv etc.) taken from the
+# official release APK, so only the Kotlin/XML code is compiled here.
+# Then boots an emulator and captures the home page and the General settings page.
+
+on:
+  # Manual only: Actions tab -> "build-and-screenshot" -> "Run workflow" (pick the branch)
+  workflow_dispatch:
+
+env:
+  # Release whose native libs we reuse. Must match app/build.gradle versionName.
+  LIBS_RELEASE: "2026-09-17"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Fetch prebuilt native libs from the official release
+        run: |
+          set -e
+          for abi in x86_64 armeabi-v7a; do   # x86_64 = emulator (screenshots), armeabi-v7a = your phone
+            curl -fL "https://github.com/mpv-android/mpv-android/releases/download/${LIBS_RELEASE}/app-default-${abi}-release.apk" -o "$abi.apk"
+            mkdir -p "app/src/main/libs/$abi"
+            unzip -j -o "$abi.apk" "lib/$abi/*.so" -d "app/src/main/libs/$abi"
+            ls -l "app/src/main/libs/$abi"
+          done
+
+      - name: Accept SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+
+      - name: Build debug APK
+        run: ./gradlew assembleDefaultDebug --no-daemon
+
+      - name: Enable KVM (faster emulator)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Write screenshot script
+        run: |
+          cat > ci-screenshots.sh <<'EOF'
+          #!/bin/bash
+          set -u
+          mkdir -p shots
+
+          # tap <attribute> <regex>   e.g. tap resource-id 'settingsBtn$'
+          # Dumps the UI, finds a matching node (case-insensitive), taps its centre.
+          # Retries for ~40s. Returns 1 if the node never shows up.
+          tap() {
+            for i in $(seq 1 20); do
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+              adb pull /sdcard/ui.xml shots/ui_last.xml >/dev/null 2>&1
+              xy=$(python3 - "$1" "$2" <<'PY'
+          import re, sys, xml.etree.ElementTree as ET
+          attr, pat = sys.argv[1], re.compile(sys.argv[2], re.I)
+          try:
+              root = ET.parse("shots/ui_last.xml").getroot()
+          except Exception:
+              sys.exit(0)
+          for n in root.iter("node"):
+              if pat.search(n.get(attr, "")):
+                  m = re.findall(r"\d+", n.get("bounds", ""))
+                  if len(m) == 4:
+                      l, t, r, b = map(int, m)
+                      print((l + r) // 2, (t + b) // 2)
+                      break
+          PY
+              )
+              if [ -n "$xy" ]; then
+                adb shell input tap $xy
+                return 0
+              fi
+              sleep 2
+            done
+            echo "Could not find $1 ~ $2"
+            return 1
+          }
+
+          # waitfor <attribute> <regex>: same search, but do not tap
+          waitfor() {
+            for i in $(seq 1 20); do
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+              adb pull /sdcard/ui.xml shots/ui_last.xml >/dev/null 2>&1
+              if python3 - "$1" "$2" <<'PY'
+          import re, sys, xml.etree.ElementTree as ET
+          attr, pat = sys.argv[1], re.compile(sys.argv[2], re.I)
+          try:
+              root = ET.parse("shots/ui_last.xml").getroot()
+          except Exception:
+              sys.exit(1)
+          sys.exit(0 if any(pat.search(n.get(attr, "")) for n in root.iter("node")) else 1)
+          PY
+              then return 0; fi
+              sleep 2
+            done
+            echo "Never saw $1 ~ $2"
+            return 1
+          }
+
+          adb install -r app/build/outputs/apk/default/debug/app-default-x86_64-debug.apk || exit 1
+          adb shell am start -n is.xyz.mpv/.MainActivity
+          sleep 5
+
+          key() { adb shell input keyevent "$1"; sleep 1.5; }
+          shot() { adb exec-out screencap -p > "shots/$1.png"; }
+          rotate() { # 0 = portrait, 1 = landscape
+            adb shell settings put system accelerometer_rotation 0
+            adb shell settings put system user_rotation "$1"
+            sleep 3
+          }
+
+          # 1) Home, light, portrait (no key pressed yet, so no focus highlight)
+          adb shell cmd uimode night no
+          sleep 3
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 1
+          shot home_light_portrait
+
+          # 2) Home, dark, portrait (still no key pressed)
+          adb shell cmd uimode night yes
+          sleep 3
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 1
+          shot home_dark_portrait
+
+          # 3) Home, dark, landscape, with the D-pad focus highlight
+          rotate 1
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 1
+          key KEYCODE_DPAD_DOWN
+          shot home_dark_landscape_focus
+
+          # 4) Home, light, landscape, with the D-pad focus highlight
+          adb shell cmd uimode night no
+          sleep 3
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 1
+          key KEYCODE_DPAD_DOWN
+          shot home_light_landscape_focus
+
+          rotate 0
+
+          # 5) Home, dark, portrait, with Material You turned on in the settings.
+          # A teal system palette is set first, so the difference from the default is easy to see.
+          adb shell cmd uimode night yes
+          adb shell "settings put secure theme_customization_overlay_packages '{\"android.theme.customization.system_palette\":\"00796B\",\"android.theme.customization.color_source\":\"preset\"}'"
+          sleep 8
+          waitfor resource-id 'settingsBtn$' || exit 1
+          tap resource-id 'settingsBtn$' || exit 1
+          tap text '^General$' || exit 1
+          tap text '^Material You$' || exit 1
+          sleep 3
+          # go back until the home page is showing again
+          for i in 1 2 3; do
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+            adb shell grep -q 'id/settingsBtn' /sdcard/ui.xml && break
+            key KEYCODE_BACK
+          done
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 3
+          shot home_dark_portrait_material_you
+
+
+          ls -l shots
+          EOF
+
+      - name: Run emulator and take screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ./ci-screenshots.sh
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: shots/*.png
+          if-no-files-found: warn
+
+      - name: Upload debug info (only when the run failed)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-debug
+          path: shots/ui_last.xml
+          if-no-files-found: ignore
+
+      - name: Upload APK for the phone (armeabi-v7a)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: apk-armeabi-v7a
+          # the x86_64 and universal APKs are also built, but only this one is needed for the phone
+          path: app/build/outputs/apk/default/debug/*armeabi-v7a*.apk
+          if-no-files-found: warn
