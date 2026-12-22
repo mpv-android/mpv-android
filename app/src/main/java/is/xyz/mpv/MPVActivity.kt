@@ -1158,13 +1158,18 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (extras.containsKey("subs")) {
             val subList = Utils.getParcelableArray<Uri>(extras, "subs")
             val subsToEnable = Utils.getParcelableArray<Uri>(extras, "subs.enable")
+            val subNames = extras.getStringArray("subs.name")
+            val subFilenames = extras.getStringArray("subs.filename")
 
-            for (suburi in subList) {
+            for ((i, suburi) in subList.withIndex()) {
                 val subfile = resolveUri(suburi) ?: continue
                 val flag = if (subsToEnable.any { it == suburi }) "select" else "auto"
+                // mpv picks a title by itself if this is empty
+                val title = subNames?.getOrNull(i).orEmpty()
+                    .ifEmpty { subFilenames?.getOrNull(i).orEmpty() }
 
                 Log.v(TAG, "Adding subtitles from intent extras: $subfile")
-                onloadCommands.add(arrayOf("sub-add", subfile, flag))
+                onloadCommands.add(arrayOf("sub-add", subfile, flag, title))
             }
         }
         extras.getInt("position", 0).let {
