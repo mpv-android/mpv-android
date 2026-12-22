@@ -121,54 +121,57 @@ jobs:
             sleep 3
           }
 
-          # Home page (light, portrait)
-          waitfor resource-id 'settingsBtn$' || exit 1
-          sleep 1
-          shot home
-
-          # General settings page (light)
-          tap resource-id 'settingsBtn$' || exit 1
-          tap text '^General$' || exit 1
-          waitfor text 'Material You' || exit 1
-          sleep 1
-          shot general_settings
-
-          # Back to the home page
-          key KEYCODE_BACK
-          key KEYCODE_BACK
-          waitfor resource-id 'settingsBtn$' || exit 1
-
-          # Home page (dark), plus the D-pad / TV-remote focus highlight
-          adb shell cmd uimode night yes
-          sleep 3
-          waitfor resource-id 'settingsBtn$' || exit 1
-          sleep 1
-          shot home_dark
-          key KEYCODE_DPAD_DOWN
-          shot home_dark_focus
-          # A touch (on the non-clickable logo) leaves keyboard-navigation mode, so the
-          # next screenshots show the normal touch-mode look without a focus outline
-          tap resource-id 'logo$' || exit 1
-          sleep 1
-
-          # Landscape (dark), without and with focus
-          rotate 1
-          waitfor resource-id 'settingsBtn$' || exit 1
-          sleep 1
-          shot home_dark_landscape
-          key KEYCODE_DPAD_DOWN
-          shot home_dark_landscape_focus
-          tap resource-id 'logo$' || exit 1
-          sleep 1
-
-          # Landscape (light)
+          # 1) Home, light, portrait (no key pressed yet, so no focus highlight)
           adb shell cmd uimode night no
           sleep 3
           waitfor resource-id 'settingsBtn$' || exit 1
           sleep 1
-          shot home_landscape
+          shot home_light_portrait
+
+          # 2) Home, dark, portrait (still no key pressed)
+          adb shell cmd uimode night yes
+          sleep 3
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 1
+          shot home_dark_portrait
+
+          # 3) Home, dark, landscape, with the D-pad focus highlight
+          rotate 1
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 1
+          key KEYCODE_DPAD_DOWN
+          shot home_dark_landscape_focus
+
+          # 4) Home, light, landscape, with the D-pad focus highlight
+          adb shell cmd uimode night no
+          sleep 3
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 1
+          key KEYCODE_DPAD_DOWN
+          shot home_light_landscape_focus
 
           rotate 0
+
+          # 5) Home, dark, portrait, with Material You turned on in the settings.
+          # A teal system palette is set first, so the difference from the default is easy to see.
+          adb shell cmd uimode night yes
+          adb shell "settings put secure theme_customization_overlay_packages '{\"android.theme.customization.system_palette\":\"00796B\",\"android.theme.customization.color_source\":\"preset\"}'"
+          sleep 8
+          waitfor resource-id 'settingsBtn$' || exit 1
+          tap resource-id 'settingsBtn$' || exit 1
+          tap text '^General$' || exit 1
+          tap text '^Material You$' || exit 1
+          sleep 3
+          # go back until the home page is showing again
+          for i in 1 2 3; do
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+            adb shell grep -q 'id/settingsBtn' /sdcard/ui.xml && break
+            key KEYCODE_BACK
+          done
+          waitfor resource-id 'settingsBtn$' || exit 1
+          sleep 3
+          shot home_dark_portrait_material_you
+
 
           ls -l shots
           EOF
@@ -189,8 +192,16 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: screenshots
-          path: shots/
+          path: shots/*.png
           if-no-files-found: warn
+
+      - name: Upload debug info (only when the run failed)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-debug
+          path: shots/ui_last.xml
+          if-no-files-found: ignore
 
       - name: Upload APK for the phone (armeabi-v7a)
         if: always()
