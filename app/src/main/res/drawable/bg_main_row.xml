@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Rounded surface with hover/press state layer and a clear outline while focused (D-pad / TV) -->
+<!-- Rounded surface with hover/press state layer and a 3dp secondary-color outline while focused (D-pad / TV) -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="@color/main_state_layer">
     <item>
@@ -9,7 +9,7 @@
                     <solid android:color="?attr/colorSurfaceContainer" />
                     <stroke
                         android:width="3dp"
-                        android:color="?attr/colorPrimary" />
+                        android:color="?attr/colorSecondary" />
                     <corners android:radius="16dp" />
                 </shape>
             </item>

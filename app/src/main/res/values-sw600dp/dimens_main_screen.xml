@@ -2,8 +2,7 @@
 <resources>
     <dimen name="main_padding_h">64dp</dimen>
     <dimen name="main_logo_size">160dp</dimen>
-    <dimen name="main_icon_size">64dp</dimen>
+    <dimen name="main_icon_size">40dp</dimen>
     <dimen name="main_row_text_size">16sp</dimen>
-    <dimen name="main_icon_padding">16dp</dimen>
     <dimen name="main_card_label_size">16sp</dimen>
 </resources>

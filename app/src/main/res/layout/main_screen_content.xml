@@ -85,9 +85,7 @@
                     <ImageView
                         android:layout_width="@dimen/main_icon_size"
                         android:layout_height="@dimen/main_icon_size"
-                        android:background="@drawable/bg_main_icon"
                         android:importantForAccessibility="no"
-                        android:padding="@dimen/main_icon_padding"
                         app:srcCompat="@drawable/ic_file_open_48dp"
                         app:tint="?attr/colorOnPrimaryContainer" />
 
@@ -96,10 +94,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:gravity="center"
+                        android:gravity="top|center_horizontal"
+                        android:minLines="2"
                         android:text="@string/action_open_doc_tree"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:textColor="?attr/colorOnSurface"
+                        android:textColor="?attr/colorOnPrimaryContainer"
                         android:textSize="@dimen/main_card_label_size" />
                 </is.xyz.mpv.MainCardLayout>
 
@@ -121,9 +120,7 @@
                     <ImageView
                         android:layout_width="@dimen/main_icon_size"
                         android:layout_height="@dimen/main_icon_size"
-                        android:background="@drawable/bg_main_icon"
                         android:importantForAccessibility="no"
-                        android:padding="@dimen/main_icon_padding"
                         app:srcCompat="@drawable/ic_link_48dp"
                         app:tint="?attr/colorOnPrimaryContainer" />
 
@@ -132,10 +129,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:gravity="center"
+                        android:gravity="top|center_horizontal"
+                        android:minLines="2"
                         android:text="@string/action_open_url"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:textColor="?attr/colorOnSurface"
+                        android:textColor="?attr/colorOnPrimaryContainer"
                         android:textSize="@dimen/main_card_label_size" />
                 </is.xyz.mpv.MainCardLayout>
             </LinearLayout>
@@ -164,9 +162,7 @@
                     <ImageView
                         android:layout_width="@dimen/main_icon_size"
                         android:layout_height="@dimen/main_icon_size"
-                        android:background="@drawable/bg_main_icon"
                         android:importantForAccessibility="no"
-                        android:padding="@dimen/main_icon_padding"
                         app:srcCompat="@drawable/ic_folder_white_48dp"
                         app:tint="?attr/colorOnPrimaryContainer" />
 
@@ -175,10 +171,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:gravity="center"
+                        android:gravity="top|center_horizontal"
+                        android:minLines="2"
                         android:text="@string/file_picker_old"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:textColor="?attr/colorOnSurface"
+                        android:textColor="?attr/colorOnPrimaryContainer"
                         android:textSize="@dimen/main_card_label_size" />
                 </is.xyz.mpv.MainCardLayout>
 
@@ -200,9 +197,7 @@
                     <ImageView
                         android:layout_width="@dimen/main_icon_size"
                         android:layout_height="@dimen/main_icon_size"
-                        android:background="@drawable/bg_main_icon"
                         android:importantForAccessibility="no"
-                        android:padding="@dimen/main_icon_padding"
                         app:srcCompat="@drawable/ic_settings_black_48dp"
                         app:tint="?attr/colorOnPrimaryContainer" />
 
@@ -211,10 +206,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:gravity="center"
+                        android:gravity="top|center_horizontal"
+                        android:minLines="2"
                         android:text="@string/action_settings"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:textColor="?attr/colorOnSurface"
+                        android:textColor="?attr/colorOnPrimaryContainer"
                         android:textSize="@dimen/main_card_label_size" />
                 </is.xyz.mpv.MainCardLayout>
             </LinearLayout>

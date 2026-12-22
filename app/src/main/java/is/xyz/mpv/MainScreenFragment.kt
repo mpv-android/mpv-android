@@ -3,6 +3,7 @@ package `is`.xyz.mpv
 import `is`.xyz.filepicker.DocumentPickerFragment
 import `is`.xyz.mpv.preferences.PreferenceActivity
 import `is`.xyz.mpv.databinding.MainScreenContentBinding
+import com.google.android.material.color.DynamicColors
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -184,6 +185,11 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         binding.rememberRow.setOnClickListener {
             binding.switch1.toggle()
         }
+
+        // Material You turned on: show the copy of the logo drawn with the wallpaper-based palette
+        if (DynamicColors.isDynamicColorAvailable() &&
+            PreferenceManager.getDefaultSharedPreferences(requireContext()).getBoolean("material_you_theming", false))
+            binding.logo.setImageResource(R.drawable.mpv_logo_dynamic)
 
         // Show the labels in Title Case, whatever the (translated) strings look like
         for (label in arrayOf(binding.docLabel, binding.urlLabel, binding.filepickerLabel, binding.settingsLabel))
