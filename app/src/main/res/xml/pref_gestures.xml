@@ -2,7 +2,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <SwitchPreferenceCompat
-        android:defaultValue="true"
+        android:defaultValue="false"
         app:iconSpaceReserved="false"
         android:key="gesture_hold_speed"
         android:title="@string/pref_gesture_hold_speed_title"

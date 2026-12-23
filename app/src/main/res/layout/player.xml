@@ -176,6 +176,7 @@
                     style="?buttonBarButtonStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:drawablePadding="4dp"
                     android:textColor="@android:color/white"
                     tools:text="1.00X" />
 
@@ -297,6 +298,8 @@
         android:layout_marginRight="4dp"
         android:layoutDirection="ltr"
         android:background="@drawable/hold_speed_background"
+        android:drawablePadding="4dp"
+        android:gravity="center_vertical"
         android:paddingLeft="8dp"
         android:paddingTop="4dp"
         android:paddingRight="8dp"

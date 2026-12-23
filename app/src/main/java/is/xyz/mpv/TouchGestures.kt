@@ -63,13 +63,23 @@ internal class TouchGestures(private val observer: TouchGesturesObserver) {
     // minimum movement which triggers a Control state
     private var trigger = 0f
     private val handler = Handler(Looper.getMainLooper())
-    private var holdSpeedEnabled = true
+    private var holdSpeedEnabled = false
     private var holdSpeedIndex = SPEEDS.indexOf(2f)
     private var speedAnchor = 0f
     private var speedStepLeft = 0f
     private var speedStepRight = 0f
     private var speedVerticalAnchor = 0f
     private var keepSpeed = false
+    private fun updateSpeedSteps() {
+        val step = min(width, height) / SPEED_STEP_RATE
+        // Freeze directional thresholds for this hold; never shorten a step by more than 30%.
+        speedStepLeft = ((speedAnchor - trigger) / holdSpeedIndex.coerceAtLeast(1))
+            .coerceIn(step * 0.7f, step)
+        speedStepRight = ((width - speedAnchor - trigger) /
+            (SPEEDS.lastIndex - holdSpeedIndex).coerceAtLeast(1))
+            .coerceIn(step * 0.7f, step)
+    }
+
     private val startSpeedHold = Runnable {
         if (state == State.Down) {
             state = State.ControlSpeed
@@ -77,15 +87,20 @@ internal class TouchGestures(private val observer: TouchGesturesObserver) {
             speedAnchor = lastPos.x
             speedVerticalAnchor = lastPos.y
             keepSpeed = false
-            val step = min(width, height) / SPEED_STEP_RATE
-            // Freeze directional thresholds for this hold; never shorten a step by more than 30%.
-            speedStepLeft = ((speedAnchor - trigger) / holdSpeedIndex.coerceAtLeast(1))
-                .coerceIn(step * 0.7f, step)
-            speedStepRight = ((width - speedAnchor - trigger) /
-                (SPEEDS.lastIndex - holdSpeedIndex).coerceAtLeast(1))
-                .coerceIn(step * 0.7f, step)
+            updateSpeedSteps()
             sendPropertyChange(PropertyChange.SpeedInit, SPEEDS[holdSpeedIndex])
         }
+    }
+
+    fun setHoldSpeed(speed: Float) {
+        holdSpeedIndex = SPEEDS.indices.minBy { abs(SPEEDS[it] - speed) }
+        if (state == State.ControlSpeed)
+            updateSpeedSteps()
+    }
+
+    fun setKeepSpeed(keep: Boolean) {
+        keepSpeed = keep
+        speedVerticalAnchor = lastPos.y
     }
 
     // which property change should be invoked where
@@ -252,7 +267,7 @@ internal class TouchGestures(private val observer: TouchGesturesObserver) {
 
     fun syncSettings(prefs: SharedPreferences, resources: Resources) {
         cancel()
-        holdSpeedEnabled = prefs.getBoolean("gesture_hold_speed", true)
+        holdSpeedEnabled = prefs.getBoolean("gesture_hold_speed", false)
         val savedSpeed = prefs.getFloat("gesture_hold_speed_value", 2f)
         holdSpeedIndex = SPEEDS.indexOf(savedSpeed)
         if (holdSpeedIndex == -1) {
@@ -334,7 +349,7 @@ internal class TouchGestures(private val observer: TouchGesturesObserver) {
     private fun finishControl(commitSpeed: Boolean = false) {
         when (state) {
             State.ControlSpeed -> sendPropertyChange(
-                if (commitSpeed) PropertyChange.SpeedCommit else PropertyChange.SpeedFinalize,
+                if (commitSpeed && SPEEDS[holdSpeedIndex] != 1f) PropertyChange.SpeedCommit else PropertyChange.SpeedFinalize,
                 SPEEDS[holdSpeedIndex]
             )
             State.ControlSeek, State.ControlVolume, State.ControlBright ->
