@@ -61,6 +61,8 @@ internal class TouchGestures(private val observer: TouchGesturesObserver) {
     private var tapGestureLeft : PropertyChange? = null
     private var tapGestureCenter : PropertyChange? = null
     private var tapGestureRight : PropertyChange? = null
+    // time in seconds for a full sweep from one side of the screen to the other
+    private var controlSeekMax = 0f
 
     private inline fun checkFloat(vararg n: Float): Boolean {
         return !n.any { it.isInfinite() || it.isNaN() }
@@ -86,9 +88,6 @@ internal class TouchGestures(private val observer: TouchGesturesObserver) {
 
         // maximum duration between taps (ms) for a double tap to count
         private const val TAP_DURATION = 300L
-
-        // full sweep from left side to right side is 2:30
-        private const val CONTROL_SEEK_MAX = 150f
 
         // same as below, we rescale it inside MPVActivity
         private const val CONTROL_VOLUME_MAX = 1.5f
@@ -162,7 +161,7 @@ internal class TouchGestures(private val observer: TouchGesturesObserver) {
                     sendPropertyChange(PropertyChange.Init, 0f)
             }
             State.ControlSeek ->
-                sendPropertyChange(PropertyChange.Seek, CONTROL_SEEK_MAX * dr)
+                sendPropertyChange(PropertyChange.Seek, controlSeekMax * dr)
             State.ControlVolume ->
                 sendPropertyChange(PropertyChange.Volume, CONTROL_VOLUME_MAX * dr)
             State.ControlBright ->
@@ -191,6 +190,7 @@ internal class TouchGestures(private val observer: TouchGesturesObserver) {
             "custom" to PropertyChange.Custom
         )
 
+        controlSeekMax = get("gesture_seek_range", R.string.pref_gesture_seek_range_default).toFloat()
         gestureHoriz = map[get("gesture_horiz", R.string.pref_gesture_horiz_default)] ?: State.Down
         gestureVertLeft = map[get("gesture_vert_left", R.string.pref_gesture_vert_left_default)] ?: State.Down
         gestureVertRight = map[get("gesture_vert_right", R.string.pref_gesture_vert_right_default)] ?: State.Down
