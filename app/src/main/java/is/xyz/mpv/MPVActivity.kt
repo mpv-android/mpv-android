@@ -17,6 +17,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.drawable.Icon
 import android.util.Log
 import android.media.AudioManager
@@ -52,6 +53,7 @@ import androidx.media.AudioFocusRequestCompat
 import androidx.media.AudioManagerCompat
 import java.io.File
 import java.lang.IllegalArgumentException
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 typealias ActivityResultCallback = (Int, Intent?) -> Unit
@@ -98,6 +100,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
 
         override fun onStartTrackingTouch(seekBar: SeekBar) {
+            unlockHoldSpeed(restoreSpeed = true)
             userIsOperatingSeekbar = true
         }
 
@@ -222,18 +225,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             if (lockedUI) false else gestures.onTouchEvent(e)
         }
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.outside) { v, windowInsets ->
-            // guidance: https://medium.com/androiddevelopers/gesture-navigation-handling-visual-overlaps-4aed565c134c
-            val insets = windowInsets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
-            )
-            v.updateLayoutParams<MarginLayoutParams> {
-                // avoid system bars and cutout
-                leftMargin = insets.left
-                topMargin = insets.top
-                bottomMargin = insets.bottom
-                rightMargin = insets.right
-            }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.outside) { _, windowInsets ->
+            applyPlayerInsets(windowInsets)
             WindowInsetsCompat.CONSUMED
         }
 
@@ -250,6 +243,23 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private var onloadCommands = mutableListOf<Array<String>>()
 
     // Activity lifetime
+
+    private fun applyPlayerInsets(windowInsets: WindowInsetsCompat) {
+        val insets = windowInsets.getInsets(
+            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        )
+        binding.outside.updateLayoutParams<MarginLayoutParams> {
+            leftMargin = insets.left
+            topMargin = insets.top
+            bottomMargin = insets.bottom
+            rightMargin = insets.right
+        }
+        val cutout = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+        binding.holdSpeedBadge.updateLayoutParams<MarginLayoutParams> {
+            topMargin = cutout.top + Utils.convertDp(this@MPVActivity, 4f)
+            rightMargin = cutout.right + Utils.convertDp(this@MPVActivity, 4f)
+        }
+    }
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
@@ -344,6 +354,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     override fun onDestroy() {
         Log.v(TAG, "Exiting.")
+        gestures.cancel()
+        unlockHoldSpeed(restoreSpeed = true)
 
         // Suppress any further callbacks
         activityIsForeground = false
@@ -377,6 +389,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun onNewIntent(intent: Intent?) {
+        gestures.cancel()
+        unlockHoldSpeed(restoreSpeed = true)
         Log.v(TAG, "onNewIntent($intent)")
         super.onNewIntent(intent)
 
@@ -429,6 +443,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun onPause() {
+        gestures.cancel()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             if (isInMultiWindowMode || isInPictureInPictureMode) {
                 Log.v(TAG, "Going into multi-window mode")
@@ -459,6 +474,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         activityIsForeground = false
         eventUiHandler.removeCallbacksAndMessages(null)
+        if (isFinishing || !shouldBackground)
+            unlockHoldSpeed(restoreSpeed = true)
         if (isFinishing) {
             savePosition()
             // tell mpv to shut down so that any other property changes or such are ignored,
@@ -493,6 +510,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
 
         gestures.syncSettings(prefs, resources)
+        if (!prefs.getBoolean("gesture_hold_speed", false))
+            unlockHoldSpeed(restoreSpeed = true)
 
         val statsMode = prefs.getString("stats_mode", "") ?: ""
         this.statsFPS = statsMode == "native_fps"
@@ -562,6 +581,13 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         // stop background service with a delay
         stopServiceHandler.removeCallbacks(stopServiceRunnable)
         stopServiceHandler.postDelayed(stopServiceRunnable, 1000L)
+
+        if (speedHoldLocked) {
+            if (player.paused != pausedWhenSpeedLocked)
+                unlockHoldSpeed(restoreSpeed = true)
+            else if (player.playbackSpeed?.let { abs(it - lockedHoldSpeed) > 1e-4 } == true)
+                unlockHoldSpeed(restoreSpeed = false)
+        }
 
         refreshUi()
 
@@ -706,17 +732,21 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun controlsShouldBeVisible(): Boolean {
-        if (lockedUI)
+        if (lockedUI || speedHoldActive)
             return false
         return useAudioUI || btnSelected != -1 || userIsOperatingSeekbar
     }
 
     /** Make controls visible, also controls the timeout until they fade. */
     private fun showControls() {
+        if (speedHoldActive)
+            return
         if (lockedUI) {
             Log.w(TAG, "cannot show UI in locked mode")
             return
         }
+
+        binding.holdSpeedBadge.visibility = View.GONE
 
         // remove all callbacks that were to be run for fading
         fadeHandler.removeCallbacks(fadeRunnable)
@@ -757,6 +787,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
         insetsController.hide(WindowInsetsCompat.Type.systemBars())
+
+        if (speedHoldLocked && !binding.holdSpeedIndicator.isVisible)
+            showHoldSpeedBadge()
     }
 
     /** Start fading out the controls */
@@ -844,6 +877,12 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             toggleControls()
         }
         return true
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus && ::gestures.isInitialized)
+            gestures.cancel()
     }
 
     /**
@@ -1020,6 +1059,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun onPiPModeChangedImpl(state: Boolean) {
         Log.v(TAG, "onPiPModeChanged($state)")
         if (state) {
+            gestures.cancel()
             lockedUI = true
             hideControls()
             return
@@ -1314,10 +1354,16 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun cycleSpeed() {
-        player.cycleSpeed()
+        if (speedHoldLocked) {
+            unlockHoldSpeed(restoreSpeed = false)
+            player.playbackSpeed = 1.0
+        } else {
+            player.cycleSpeed()
+        }
     }
 
     private fun pickSpeed() {
+        unlockHoldSpeed(restoreSpeed = true)
         // TODO: replace this with SliderPickerDialog
         val picker = SpeedPickerDialog()
 
@@ -1335,6 +1381,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun lockUI() {
+        gestures.cancel()
         lockedUI = true
         hideControlsFade()
     }
@@ -1740,7 +1787,21 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun updateSpeedButton() {
-        binding.cycleSpeedBtn.text = getString(R.string.ui_speed, psc.speed)
+        with(binding.cycleSpeedBtn) {
+            val label = getString(R.string.ui_speed, if (speedHoldLocked) lockedHoldSpeed else psc.speed)
+            text = label
+            contentDescription = if (speedHoldLocked) getString(R.string.ui_hold_speed_locked, label) else null
+            val icon = if (speedHoldLocked) {
+                ContextCompat.getDrawable(this@MPVActivity, R.drawable.ic_lock_24dp)?.mutate()?.apply {
+                    val size = textSize.roundToInt()
+                    setBounds(0, 0, size, size)
+                    setTint(currentTextColor)
+                }
+            } else {
+                null
+            }
+            setCompoundDrawablesRelative(icon, null, null, null)
+        }
     }
 
     private fun updatePlaylistButtons() {
@@ -1897,7 +1958,11 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun eventPropertyUi(property: String, value: Boolean) {
         if (!activityIsForeground) return
         when (property) {
-            "pause" -> updatePlaybackStatus(value)
+            "pause" -> {
+                if (speedHoldLocked && value != pausedWhenSpeedLocked)
+                    unlockHoldSpeed(restoreSpeed = true)
+                updatePlaybackStatus(value)
+            }
             "mute" -> { // indirectly from updateAudioPresence()
                 updateAudioUI()
             }
@@ -1926,7 +1991,11 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun eventPropertyUi(property: String, value: String, metaUpdated: Boolean) {
         if (!activityIsForeground) return
         when (property) {
-            "speed" -> updateSpeedButton()
+            "speed" -> {
+                if (speedHoldLocked && player.playbackSpeed?.let { abs(it - lockedHoldSpeed) > 1e-4 } == true)
+                    unlockHoldSpeed(restoreSpeed = false)
+                updateSpeedButton()
+            }
         }
         if (metaUpdated)
             updateMetadataDisplay()
@@ -1934,7 +2003,13 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     private fun eventUi(eventId: Int) {
         if (!activityIsForeground) return
-        // empty
+        when (eventId) {
+            MpvEvent.MPV_EVENT_END_FILE, MpvEvent.MPV_EVENT_START_FILE -> {
+                gestures.cancel()
+                unlockHoldSpeed(restoreSpeed = true)
+            }
+            MpvEvent.MPV_EVENT_SEEK -> unlockHoldSpeed(restoreSpeed = true)
+        }
     }
 
     override fun eventProperty(property: String) {
@@ -2036,6 +2111,63 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private var maxVolume = 0
     /** 0 = initial, 1 = paused, 2 = was already paused */
     private var pausedForSeek = 0
+    private var speedBeforeHold: Double? = null
+    private var speedHoldActive = false
+    private var speedHoldLocked = false
+    private var speedHoldChanged = false
+    private var reholdSavedSpeed = 2f
+    private var lockedHoldSpeed = 2.0
+    private var pausedWhenSpeedLocked = false
+    private var keepSpeedOnRelease = false
+    private var currentHoldSpeed = 2f
+
+    private val hideHoldSpeedBadge = Runnable {
+        if (!speedHoldActive)
+            binding.holdSpeedBadge.visibility = View.GONE
+    }
+
+    private fun showHoldSpeedBadge() {
+        binding.holdSpeedBadge.visibility = View.VISIBLE
+        fadeHandler.removeCallbacks(hideHoldSpeedBadge)
+        fadeHandler.postDelayed(hideHoldSpeedBadge, HOLD_SPEED_BADGE_TIMEOUT)
+    }
+
+    private fun updateHoldSpeedBadge(speed: Float, locked: Boolean) {
+        val text = Utils.formatSpeed(this, speed)
+        binding.holdSpeedBadge.text = text
+        binding.holdSpeedBadge.contentDescription =
+            if (locked) getString(R.string.ui_hold_speed_locked, text) else text
+        val icon = if (locked) {
+            ContextCompat.getDrawable(this, R.drawable.ic_lock_24dp)?.mutate()?.apply {
+                val size = binding.holdSpeedBadge.textSize.roundToInt()
+                setBounds(0, 0, size, size)
+                setTint(Color.WHITE)
+            }
+        } else {
+            null
+        }
+        binding.holdSpeedBadge.setCompoundDrawables(icon, null, null, null)
+    }
+
+    private fun showHoldSpeed(speed: Float, hint: Boolean, locked: Boolean, autoHide: Boolean = true) {
+        currentHoldSpeed = speed
+        updateHoldSpeedBadge(speed, locked)
+        binding.holdSpeedBadge.visibility = View.GONE
+        binding.holdSpeedIndicator.showSpeed(speed, hint, locked, autoHide)
+    }
+
+    private fun unlockHoldSpeed(restoreSpeed: Boolean) {
+        if (!speedHoldLocked)
+            return
+        if (restoreSpeed)
+            speedBeforeHold?.let { player.playbackSpeed = it }
+        speedBeforeHold = null
+        speedHoldLocked = false
+        updateSpeedButton()
+        binding.holdSpeedIndicator.onCollapsed = null
+        binding.holdSpeedIndicator.dismiss()
+        binding.holdSpeedBadge.visibility = View.GONE
+    }
 
     private fun fadeGestureText() {
         fadeHandler.removeCallbacks(fadeRunnable3)
@@ -2047,6 +2179,102 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     override fun onPropertyChange(p: PropertyChange, diff: Float) {
         val gestureTextView = binding.gestureTextView
         when (p) {
+            PropertyChange.SpeedInit -> {
+                mightWantToToggleControls = false
+                val startSpeed: Float
+                if (speedHoldLocked && speedBeforeHold != null) {
+                    // Re-hold resumes at the locked speed; releasing unchanged keeps the lock.
+                    speedHoldLocked = false
+                    updateSpeedButton()
+                    speedHoldActive = true
+                    speedHoldChanged = false
+                    reholdSavedSpeed = diff
+                    keepSpeedOnRelease = true
+                    gestures.setHoldSpeed(lockedHoldSpeed.toFloat())
+                    gestures.setKeepSpeed(true)
+                    startSpeed = lockedHoldSpeed.toFloat()
+                } else {
+                    val speed = player.playbackSpeed
+                    if (speed == null || !speed.isFinite() || speed <= 0) {
+                        Log.w(TAG, "Cannot start speed hold: playback speed unavailable ($speed)")
+                        gestures.cancel()
+                        return
+                    }
+                    speedBeforeHold = speed
+                    speedHoldActive = true
+                    speedHoldChanged = true
+                    keepSpeedOnRelease = false
+                    player.playbackSpeed = diff.toDouble()
+                    startSpeed = diff
+                }
+                hideControls()
+                binding.holdSpeedIndicator.onCollapsed = {
+                    if (speedHoldActive || (speedHoldLocked && binding.controls.visibility != View.VISIBLE))
+                        showHoldSpeedBadge()
+                }
+                showHoldSpeed(startSpeed, hint = true, locked = keepSpeedOnRelease, autoHide = !keepSpeedOnRelease)
+            }
+            PropertyChange.Speed -> {
+                if (speedHoldActive) {
+                    if (!speedHoldChanged && keepSpeedOnRelease) {
+                        // Changing speed drops the lock; swipe down again to re-lock.
+                        keepSpeedOnRelease = false
+                        gestures.setKeepSpeed(false)
+                    }
+                    speedHoldChanged = true
+                    player.playbackSpeed = diff.toDouble()
+                    showHoldSpeed(diff, hint = false, locked = keepSpeedOnRelease, autoHide = !keepSpeedOnRelease)
+                }
+            }
+            PropertyChange.SpeedKeep -> {
+                if (speedHoldActive) {
+                    keepSpeedOnRelease = diff != 0f
+                    showHoldSpeed(currentHoldSpeed, hint = false, locked = keepSpeedOnRelease, autoHide = !keepSpeedOnRelease)
+                }
+            }
+            PropertyChange.SpeedCommit -> {
+                if (speedHoldActive) {
+                    speedHoldActive = false
+                    keepSpeedOnRelease = false
+                    val lockSpeed = if (speedHoldChanged) diff else currentHoldSpeed
+                    player.playbackSpeed = lockSpeed.toDouble()
+                    if (speedHoldChanged) {
+                        getDefaultSharedPreferences(applicationContext).edit()
+                            .putFloat("gesture_hold_speed_value", diff).apply()
+                    } else {
+                        gestures.setHoldSpeed(reholdSavedSpeed)
+                    }
+                    speedHoldLocked = true
+                    lockedHoldSpeed = lockSpeed.toDouble()
+                    updateSpeedButton()
+                    pausedWhenSpeedLocked = player.paused ?: psc.pause
+                    showHoldSpeed(lockSpeed, hint = false, locked = true, autoHide = true)
+                    if (controlsShouldBeVisible())
+                        showControls()
+                }
+            }
+            PropertyChange.SpeedFinalize -> {
+                speedBeforeHold?.let { speed ->
+                    player.playbackSpeed = speed
+                }
+                if (speedHoldActive) {
+                    if (speedHoldChanged) {
+                        getDefaultSharedPreferences(applicationContext).edit()
+                            .putFloat("gesture_hold_speed_value", diff).apply()
+                    } else {
+                        gestures.setHoldSpeed(reholdSavedSpeed)
+                    }
+                }
+                speedBeforeHold = null
+                speedHoldActive = false
+                speedHoldLocked = false
+                keepSpeedOnRelease = false
+                binding.holdSpeedIndicator.onCollapsed = null
+                binding.holdSpeedIndicator.dismiss()
+                binding.holdSpeedBadge.visibility = View.GONE
+                if (controlsShouldBeVisible())
+                    showControls()
+            }
             /* Drag gestures */
             PropertyChange.Init -> {
                 mightWantToToggleControls = false
@@ -2073,6 +2301,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
                 val duration = (psc.duration / 1000f)
                 if (duration == 0f || initialSeek < 0)
                     return
+                unlockHoldSpeed(restoreSpeed = true)
                 if (smoothSeekGesture && pausedForSeek == 0) {
                     pausedForSeek = if (psc.pause) 2 else 1
                     if (pausedForSeek == 1)
@@ -2119,6 +2348,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
             /* Tap gestures */
             PropertyChange.SeekFixed -> {
+                unlockHoldSpeed(restoreSpeed = true)
                 val seekTime = diff * 10f
                 val newPos = psc.positionSec + seekTime.toInt() // only for display
                 MPVLib.command(arrayOf("seek", seekTime.toString(), "relative"))
@@ -2139,6 +2369,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         private const val TAG = "mpv"
         // how long should controls be displayed on screen (ms)
         private const val CONTROLS_DISPLAY_TIMEOUT = 1500L
+        private const val HOLD_SPEED_BADGE_TIMEOUT = 3000L
         // how long controls fade to disappear (ms)
         private const val CONTROLS_FADE_DURATION = 500L
         // smallest aspect ratio that is considered non-square
