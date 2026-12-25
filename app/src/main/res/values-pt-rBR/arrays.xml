@@ -25,4 +25,18 @@
         <item>stats.lua: Timings</item>
         <item>stats.lua: Cache</item>
     </string-array>
+
+    <string-array name="gestures_entries">
+        <item>Nenhum</item>
+        <item>Busca</item>
+        <item>Volume</item>
+        <item>Brilho</item>
+    </string-array>
+
+    <string-array name="tap_gestures_entries">
+        <item>Nenhum</item>
+        <item>Busca</item>
+        <item>Reproduzir/Pausar</item>
+        <item>Personalizado</item>
+    </string-array>
 </resources>
