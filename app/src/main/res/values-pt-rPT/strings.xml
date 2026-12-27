@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file contains resource definitions for displayed strings, allowing
+     them to be changed based on the locale and options. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Simple strings. -->
+    <string name="mpv_activity">mpv</string>
+    <string name="label_share_intent">Reproduzir no mpv</string>
+    <string name="title_activity_settings">Definições</string>
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_cancel">Cancelar</string>
+    <string name="dialog_save">Guardar</string>
+    <string name="dialog_yes">Sim</string>
+    <string name="dialog_no">Não</string>
+    <string name="dialog_prev">Anterior</string>
+    <string name="dialog_next">Seguinte</string>
+    <string name="dialog_reset">Repor</string>
+    <string name="track_audio">Áudio</string>
+    <string name="track_subs">Legendas</string> <!-- short for "Subtitles" -->
+    <string name="track_off">Desligado</string>
+    <string name="track_primary">Principal</string>
+    <string name="track_secondary">Secundária</string>
+    <string name="btn_play">Reproduzir</string>
+    <string name="btn_pause">Pausa</string>
+    <string name="ui_volume">Volume: %d%%</string>
+    <string name="ui_brightness">Brilho: %d%%</string>
+    <string name="ui_seek_distance">%1$s\n[%2$s]</string>
+    <string name="ui_fps">%.3f FPS</string>
+    <string name="ui_speed">%.2fx</string>
+    <string name="ui_chapter_fallback">Capítulo %1$d (%2$s)</string>
+    <string name="ui_chapter">%1$s (%2$s)</string>
+    <string name="ui_track">#%d</string>
+    <string name="ui_track_text">#%1$d: %2$s</string>
+    <string name="ui_track_title_lang">#%1$d: %2$s (%3$s)</string>
+    <string name="format_seconds">%.1f s</string>
+
+    <!-- Less simple strings -->
+    <string name="title_speed_dialog">Velocidade de reprodução</string>
+    <string name="error_no_file">Nenhum ficheiro indicado, a sair</string>
+    <string name="unsaved_changes">Alterações não guardadas</string>
+    <string name="notice_file_appended">Ficheiro(s) adicionado(s) à lista de reprodução</string>
+    <string name="notice_file_play">A iniciar a reprodução do(s) ficheiro(s)</string>
+    <string name="exit_warning_playlist">Faltam %d itens na lista de reprodução.\nTens a certeza de que queres sair?</string>
+    <string name="contrast">Contraste</string>
+    <string name="video_brightness">Brilho do vídeo</string>
+    <string name="gamma">Gama</string>
+    <string name="saturation">Saturação</string>
+    <string name="aspect_ratio">Proporção</string>
+    <string name="audio_delay">Atraso do áudio</string>
+    <string name="sub_delay">Atraso das legendas</string>
+    <string name="notice_show_all_files">A mostrar todos os ficheiros</string>
+    <string name="notice_show_media_files">A mostrar só ficheiros multimédia</string>
+    <string name="option_remember_choice">Lembrar a escolha no próximo arranque</string>
+    <string name="uri_invalid_protocol">Protocolo inválido</string>
+
+    <!-- Action buttons -->
+    <string name="switch_orientation">Mudar a orientação</string>
+    <string name="open_external_audio">Abrir áudio externo…</string>
+    <string name="open_external_sub">Abrir legendas externas…</string>
+    <string name="advanced_menu">Avançado…</string>
+    <string name="resume_bg_playback">Reproduzir em segundo plano</string>
+    <string name="toggle_stats">Mostrar/ocultar estatísticas</string>
+    <string name="chapter_button">Capítulo</string>
+    <string name="sub_seek_button">Saltar por legenda</string>
+    <string name="file_picker_old">Seletor de ficheiros\n(antigo)</string>
+    <string name="action_settings">Definições</string>
+    <string name="action_playlist">Lista de reprodução</string>
+    <string name="action_open_url">Abrir URL</string>
+    <string name="action_open_doc">Abrir documento</string>
+    <string name="action_open_doc_tree">Abrir árvore de documentos</string>
+    <string name="action_pick_file">Escolher ficheiro</string>
+    <string name="action_pick_file_old">Escolher ficheiro (antigo)</string>
+    <string name="action_external_storage">Armazenamento externo</string>
+    <string name="action_toggle_filter">Ativar/desativar filtro</string>
+
+    <!-- Strings related to Settings -->
+    <string name="pref_header_general">Geral</string>
+    <string name="pref_header_general_summary"></string>
+
+    <string name="pref_header_video">Vídeo</string>
+    <string name="pref_header_video_summary"></string>
+
+    <string name="pref_header_ui">Interface</string>
+    <string name="pref_header_ui_summary"></string>
+
+    <string name="pref_header_gestures">Gestos de toque</string>
+    <string name="pref_header_gestures_summary"></string>
+
+    <string name="pref_header_developer">Programador</string>
+    <string name="pref_header_developer_summary"></string>
+
+    <string name="pref_header_advanced">Avançado</string>
+    <string name="pref_header_advanced_summary"></string>
+
+    <string name="pref_header_about_mpv">Acerca do mpv</string>
+    <string name="pref_header_about_mpv_summary"></string>
+
+    <string name="pref_default_file_manager_path_title">Caminho predefinido do gestor de ficheiros</string>
+
+    <string name="pref_material_you_theming_title">Material You</string>
+    <string name="pref_material_you_theming_summary">Usar cores dinâmicas</string>
+
+    <string name="pref_default_audio_language_title">Idioma predefinido do áudio</string>
+    <string name="pref_default_audio_language_message">Idioma(s) do áudio a selecionar por predefinição ao reproduzir um vídeo com várias faixas de áudio.\nFuncionam códigos de idioma de duas ou três letras. Podes separar vários valores com vírgulas.</string>
+
+    <string name="pref_default_subtitle_language_title">Idioma predefinido das legendas</string>
+    <string name="pref_default_subtitle_language_message">Idioma(s) das legendas a selecionar por predefinição ao reproduzir um vídeo com várias legendas.\nFuncionam códigos de idioma de duas ou três letras. Podes separar vários valores com vírgulas.</string>
+
+    <string name="pref_hardware_decoding_title">Descodificação por hardware</string>
+    <string name="pref_hardware_decoding_summary">Tentar a descodificação por hardware antes de recorrer ao software. Normalmente é mais eficiente.</string>
+
+    <string name="pref_background_play_title">Reprodução em segundo plano</string>
+    <string name="pref_background_play_summary">Decide quando a reprodução deve continuar automaticamente em segundo plano.</string>
+
+    <string name="pref_save_position_title">Guardar a posição ao sair</string>
+    <string name="pref_save_position_summary">Lembrar a posição atual da reprodução ao sair. Quando o mesmo ficheiro voltar a ser reproduzido, o mpv salta para a posição anterior.</string>
+
+    <string name="pref_remember_brightness_title">Lembrar o brilho do ecrã</string>
+    <string name="pref_remember_brightness_summary">Repor o brilho do ecrã definido anteriormente ao iniciar o leitor.</string>
+
+    <string name="pref_new_intent_replace_title">Reproduzir novos ficheiros imediatamente</string>
+    <string name="pref_new_intent_replace_summary">Ao abrir novos ficheiros com o mpv em segundo plano, substituir a lista de reprodução atual em vez de os adicionar ao fim.</string>
+
+    <string name="pref_auto_rotation_title">Orientação do ecrã</string>
+    <string name="pref_auto_rotation_summary">Decide em que orientação o mpv reproduz os vídeos horizontais ou verticais.</string>
+
+    <string name="pref_display_media_title_title">Mostrar o título (vídeos)</string>
+    <string name="pref_display_media_title_summary">Mostrar o título ou o nome do ficheiro dos vídeos por cima dos controlos. Os ficheiros de áudio mostram sempre os metadados.</string>
+
+    <string name="pref_bottom_controls_title">Mostrar os controlos no fundo do ecrã</string>
+
+    <string name="pref_no_ui_pause_title">Continuar a reprodução com janelas abertas</string>
+    <string name="pref_no_ui_pause_summary">Continuar a reprodução enquanto há janelas abertas (por exemplo, a da lista de reprodução).</string>
+
+    <string name="pref_playlist_exit_warning_title">Confirmação ao sair com lista de reprodução</string>
+    <string name="pref_playlist_exit_warning_summary">Mostrar uma janela de confirmação antes de sair quando há uma lista de reprodução carregada.</string>
+
+    <string name="pref_seek_gesture_smooth_title">Navegação mais suave</string>
+
+    <string name="pref_gesture_horiz_title">Arrastar na horizontal</string>
+
+    <string name="pref_gesture_vert_left_title">Arrastar na vertical (lado esquerdo)</string>
+
+    <string name="pref_gesture_vert_right_title">Arrastar na vertical (lado direito)</string>
+
+    <string name="pref_gesture_tap_left_title">Toque duplo (esquerda)</string>
+
+    <string name="pref_gesture_tap_center_title">Toque duplo (centro)</string>
+
+    <string name="pref_gesture_tap_right_title">Toque duplo (direita)</string>
+
+    <string name="pref_gesture_custom_helptext">Quando um gesto de toque está definido como \"Personalizado\", pode ser associado a qualquer comando editando o input.conf. Os códigos das teclas são <b>0x10001</b> (esquerda), <b>0x10002</b> (centro) e <b>0x10003</b> (direita).\nPor exemplo, para avançar 6 s:\n\t\t0x10003 no-osd seek 6</string>
+
+    <string name="pref_video_upscale_title">Filtro de ampliação</string>
+
+    <string name="pref_video_downscale_title">Filtro de redução</string>
+
+    <string name="pref_video_debanding_title">Debanding</string>
+    <string name="pref_video_debanding_summary">Seleciona o modo de debanding do vídeo.</string>
+
+    <string name="pref_video_interpolation_title">Interpolação</string>
+    <string name="pref_video_interpolation_message">Reduz os solavancos causados pela diferença entre os FPS do vídeo e a taxa de atualização do ecrã.</string>
+
+    <string name="pref_video_tscale_title">Filtro de interpolação temporal</string>
+    <string name="pref_video_tscale_summary">Seleciona o filtro usado para interpolar o eixo temporal (fotogramas).</string>
+    <string name="pref_video_tscale_message">Estas definições só têm efeito se a interpolação estiver ativada acima.</string>
+
+    <string name="pref_video_fastdecode_title">Descodificação de vídeo de baixa qualidade</string>
+    <string name="pref_video_fastdecode_summary">Troca qualidade por desempenho e, assim, por uma reprodução fluida.\n<b>REDUZ MUITO A QUALIDADE</b></string>
+
+    <string name="pref_ignore_audio_focus_title">Ignorar o foco de áudio</string>
+    <string name="pref_ignore_audio_focus_summary">Não pausar a reprodução nem baixar o volume quando outras aplicações reproduzem áudio ao mesmo tempo.</string>
+
+    <string name="pref_stats_mode_title">Mostrar estatísticas</string>
+    <string name="pref_stats_mode_summary">Escolhe que estatísticas são mostradas</string>
+
+    <string name="pref_gpu_debug_title">Ativar a depuração do OpenGL</string>
+
+    <string name="pref_gpu_next_title">Usar o gpu-next</string>
+    <string name="pref_gpu_next_summary">Usar o novo motor de renderização de vídeo, baseado na libplacebo.</string>
+
+    <string name="pref_version_info">Informações da versão</string>
+
+    <string name="pref_edit_mpv_conf">Editar o mpv.conf</string>
+    <string name="pref_edit_mpv_conf_message">Aqui podes editar diretamente a configuração do mpv.</string>
+
+    <string name="pref_edit_input_conf">Editar o input.conf</string>
+    <string name="pref_edit_input_conf_message">Aqui podes editar o input.conf. Isto é útil sobretudo para comandos de TV e teclados.\n\nImportante: o mpv-android tem algumas teclas fixas que não podem ser redefinidas aqui, por exemplo, \'j\' para alternar as legendas.</string>
+
+    <!-- Strings used in Settings dialog preferences -->
+    <string name="scaler_filter">Função do filtro</string>
+    <string name="scaler_param1">Parâmetro 1</string>
+    <string name="scaler_param2">Parâmetro 2</string>
+    <string name="interpolation_switch">Ativar a interpolação</string>
+    <string name="interpolation_video_sync">Sincronização do vídeo</string>
+
+    <!-- File picker -->
+    <string name="nnf_name">Nome</string>
+    <string name="nnf_permission_external_write_denied">A permissão para aceder ao sistema de ficheiros foi recusada</string>
+</resources>
