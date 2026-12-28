@@ -1,0 +1,10 @@
+O mpv-android é um leitor de vídeo para Android baseado na <a href="https://github.com/mpv-player/mpv">libmpv</a>.
+
+Funcionalidades:
+* Descodificação de vídeo por hardware e por software
+* Navegação por gestos, controlo do volume/brilho e muito mais
+* Suporte para libass, para legendas com estilos
+* Suporte para legendas secundárias (ou duplas)
+* Definições de vídeo avançadas (interpolação, debanding, escaladores, ...)
+* Reprodução de transmissões de rede com a função "Abrir URL"
+* Reprodução em segundo plano, Picture-in-Picture e suporte para teclado
