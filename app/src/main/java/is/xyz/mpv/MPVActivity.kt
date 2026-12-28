@@ -47,6 +47,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
+import is.xyz.filepicker.PlaybackProgress
 import androidx.media.AudioAttributesCompat
 import androidx.media.AudioFocusRequestCompat
 import androidx.media.AudioManagerCompat
@@ -171,6 +172,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private var noUIPauseMode = ""
 
     private var shouldSavePosition = false
+    private var playbackProgressKey: String? = null
+    private var nextPlaybackProgressKey: String? = null
 
     private var autoRotationMode = ""
 
@@ -302,6 +305,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             return
         }
 
+        playbackProgressKey = progressKeyFor(intent, filepath)
         player.addObserver(this)
         player.initialize(filesDir.path, cacheDir.path)
         player.playFile(filepath)
@@ -382,13 +386,15 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         // Happens when mpv is still running (not necessarily playing) and the user selects a new
         // file to be played from another app
-        val filepath = intent?.let { parsePathFromIntent(it) }
+        val newIntent = intent ?: return
+        val filepath = parsePathFromIntent(newIntent)
         if (filepath == null) {
             return
         }
 
         if (!activityIsForeground && didResumeBackgroundPlayback) {
             if (this.newIntentReplace) {
+                nextPlaybackProgressKey = progressKeyFor(newIntent, filepath)
                 MPVLib.command(arrayOf("loadfile", filepath, "replace"))
                 showToast(getString(R.string.notice_file_play))
             } else {
@@ -397,6 +403,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
             moveTaskToBack(true)
         } else {
+            nextPlaybackProgressKey = progressKeyFor(newIntent, filepath)
             MPVLib.command(arrayOf("loadfile", filepath))
         }
     }
@@ -460,6 +467,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         activityIsForeground = false
         eventUiHandler.removeCallbacksAndMessages(null)
         if (isFinishing) {
+            savePlaybackProgress()
             savePosition()
             // tell mpv to shut down so that any other property changes or such are ignored,
             // preventing useless busywork
@@ -1138,6 +1146,18 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         // Otherwise, just let mpv open the content URI directly via ffmpeg
         return uri.toString()
+    }
+
+    private fun progressKeyFor(intent: Intent, fallback: String): String {
+        val uri = intent.data ?: if (intent.action == Intent.ACTION_SEND)
+            IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+        else
+            null
+        return uri?.toString() ?: intent.getStringExtra("filepath") ?: fallback
+    }
+
+    private fun savePlaybackProgress() {
+        playbackProgressKey?.let { PlaybackProgress.save(this, it, psc.position, psc.duration) }
     }
 
     private fun parseIntentExtras(extras: Bundle?) {
@@ -1962,6 +1982,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     override fun eventProperty(property: String, value: Boolean) {
         val metaUpdated = psc.update(property, value)
+        if (property == "pause" && value)
+            savePlaybackProgress()
         if (metaUpdated)
             updateMediaSession()
         if (property == "shuffle") {
@@ -2007,6 +2029,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     override fun event(eventId: Int) {
         if (eventId == MpvEvent.MPV_EVENT_END_FILE) {
+            savePlaybackProgress()
             psc.eof()
             updateMediaSession()
         }
@@ -2015,6 +2038,10 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             finishWithResult(if (playbackHasStarted) RESULT_OK else RESULT_CANCELED)
 
         if (eventId == MpvEvent.MPV_EVENT_START_FILE) {
+            nextPlaybackProgressKey?.let {
+                playbackProgressKey = it
+                nextPlaybackProgressKey = null
+            }
             val cmds = onloadCommands.toTypedArray()
             onloadCommands.clear()
             for (c in cmds)

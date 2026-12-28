@@ -6,10 +6,16 @@
 
 package is.xyz.filepicker;
 
+import is.xyz.mpv.R;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
 
 import java.util.List;
 
@@ -44,7 +50,27 @@ class FileItemAdapter<T> extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             mLogic.onBindHeaderViewHolder((AbstractFilePickerFragment<T>.HeaderViewHolder) viewHolder);
         } else {
             int pos = headerPosition - 1;
-            mLogic.onBindViewHolder((AbstractFilePickerFragment<T>.DirViewHolder) viewHolder, pos, mList.get(pos));
+            T item = mList.get(pos);
+            mLogic.onBindViewHolder((AbstractFilePickerFragment<T>.DirViewHolder) viewHolder, pos, item);
+            ImageView thumbnail = viewHolder.itemView.findViewById(R.id.item_thumbnail);
+            ProgressBar progress = viewHolder.itemView.findViewById(R.id.item_progress);
+            if (thumbnail != null && progress != null) {
+                if (mLogic.isDir(item)) {
+                    viewHolder.itemView.setTag(R.id.item_thumbnail, null);
+                    thumbnail.setVisibility(View.GONE);
+                    progress.setVisibility(View.GONE);
+                } else {
+                    Context context = viewHolder.itemView.getContext();
+                    boolean hasVideoThumbnail = ThumbnailCache.bind(
+                            context, item, mLogic.getName(item), thumbnail, viewHolder.itemView);
+                    View icon = viewHolder.itemView.findViewById(R.id.item_icon);
+                    if (icon != null)
+                        icon.setVisibility(hasVideoThumbnail ? View.VISIBLE : View.GONE);
+                    int percent = PlaybackProgress.getPercent(item.toString(), context);
+                    progress.setProgress(percent);
+                    progress.setVisibility(percent > 0 ? View.VISIBLE : View.GONE);
+                }
+            }
         }
     }
 

@@ -25,17 +25,42 @@
     android:minHeight="?android:listPreferredItemHeight"
     android:orientation="horizontal">
 
-    <ImageView
+    <FrameLayout
         android:id="@+id/item_icon"
-        android:layout_width="?listPreferredItemHeight"
-        android:layout_height="?listPreferredItemHeight"
+        android:layout_width="112dp"
+        android:layout_height="63dp"
         android:layout_gravity="center_vertical"
-        android:adjustViewBounds="true"
-        android:scaleType="center"
-        app:srcCompat="@drawable/nnf_ic_folder_black_48dp"
-        app:tint="?attr/colorAccent"
-        android:visibility="visible"
-        tools:ignore="ContentDescription" />
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp">
+
+        <ImageView
+            android:id="@+id/item_fallback"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="center"
+            app:srcCompat="@drawable/nnf_ic_folder_black_48dp"
+            app:tint="?attr/colorAccent"
+            tools:ignore="ContentDescription" />
+
+        <ImageView
+            android:id="@+id/item_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            tools:ignore="ContentDescription" />
+
+        <ProgressBar
+            android:id="@+id/item_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_gravity="bottom"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="?attr/colorAccent"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <TextView
         android:id="@android:id/text1"
