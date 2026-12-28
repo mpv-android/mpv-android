@@ -8,6 +8,15 @@
         android:title="@string/pref_seek_gesture_smooth_title" />
 
     <ListPreference
+        android:defaultValue="@string/pref_gesture_seek_range_default"
+        app:iconSpaceReserved="false"
+        android:key="gesture_seek_range"
+        android:summary="@string/pref_gesture_seek_range_summary"
+        android:entries="@array/gesture_seek_range_entries"
+        android:entryValues="@array/gesture_seek_range_values"
+        android:title="@string/pref_gesture_seek_range_title" />
+
+    <ListPreference
         android:defaultValue="@string/pref_gesture_horiz_default"
         app:iconSpaceReserved="false"
         android:key="gesture_horiz"

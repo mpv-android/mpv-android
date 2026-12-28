@@ -131,6 +131,22 @@
         <item>lua3</item>
     </string-array>
 
+    <string-array name="gesture_seek_range_entries">
+        <item>30 seconds</item>
+        <item>1 minute</item>
+        <item>2.5 minutes</item>
+        <item>5 minutes</item>
+        <item>10 minutes</item>
+    </string-array>
+    <string-array name="gesture_seek_range_values" translatable="false">
+        <!-- in seconds -->
+        <item>30</item>
+        <item>60</item>
+        <item>150</item>
+        <item>300</item>
+        <item>600</item>
+    </string-array>
+
     <string-array name="gestures_entries">
         <item>None</item>
         <item>Seek</item>
