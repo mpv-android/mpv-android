@@ -83,6 +83,12 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private val psc = Utils.PlaybackStateCache()
     private var mediaSession: MediaSessionCompat? = null
 
+    // Serialize resume cleanup with quit-time saving.
+    private val pauseCheckpointLock = Any()
+    // Accessed only from the mpv event thread.
+    private var lastPauseState: Boolean? = null
+    private var pauseCheckpoint: String? = null
+
     private lateinit var binding: PlayerBinding
     private lateinit var gestures: TouchGestures
 
@@ -171,6 +177,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private var noUIPauseMode = ""
 
     private var shouldSavePosition = false
+    @Volatile private var shouldSavePositionOnPause = false
 
     private var autoRotationMode = ""
 
@@ -460,7 +467,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         activityIsForeground = false
         eventUiHandler.removeCallbacksAndMessages(null)
         if (isFinishing) {
-            savePosition()
+            synchronized(pauseCheckpointLock) {
+                savePosition()
+            }
             // tell mpv to shut down so that any other property changes or such are ignored,
             // preventing useless busywork
             MPVLib.command(arrayOf("stop"))
@@ -503,6 +512,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         this.backgroundPlayMode = getString("background_play", R.string.pref_background_play_default)
         this.noUIPauseMode = getString("no_ui_pause", R.string.pref_no_ui_pause_default)
         this.shouldSavePosition = prefs.getBoolean("save_position", false)
+        this.shouldSavePositionOnPause = prefs.getBoolean("save_position_on_pause", false)
         if (this.autoRotationMode != "manual") // don't reset
             this.autoRotationMode = getString("auto_rotation", R.string.pref_auto_rotation_default)
         this.controlsAtBottom = prefs.getBoolean("bottom_controls", true)
@@ -576,6 +586,27 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             return
         }
         MPVLib.command(arrayOf("write-watch-later-config"))
+    }
+
+    private fun savePositionOnPause() {
+        if (!shouldSavePositionOnPause || isFinishing)
+            return
+        if (MPVLib.getPropertyBoolean("eof-reached") != false)
+            return
+        val path = MPVLib.getPropertyString("path") ?: return
+        MPVLib.command(arrayOf("write-watch-later-config"))
+        pauseCheckpoint = path
+    }
+
+    private fun deletePauseCheckpoint() {
+        synchronized(pauseCheckpointLock) {
+            // Shutdown notifications must not delete a newly written quit checkpoint.
+            if (isFinishing)
+                return
+            val path = pauseCheckpoint ?: return
+            MPVLib.command(arrayOf("delete-watch-later-config", path))
+            pauseCheckpoint = null
+        }
     }
 
     /**
@@ -1959,6 +1990,18 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun eventProperty(property: String, value: Boolean) {
+        if (property == "pause") {
+            val wasPaused = lastPauseState
+            lastPauseState = value
+            // Ignore the initial notification and repeated pause requests.
+            if (wasPaused != null && wasPaused != value) {
+                if (value)
+                    savePositionOnPause()
+                else
+                    deletePauseCheckpoint()
+            }
+        }
+
         val metaUpdated = psc.update(property, value)
         if (metaUpdated)
             updateMediaSession()
@@ -2005,6 +2048,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     override fun event(eventId: Int) {
         if (eventId == MpvEvent.MPV_EVENT_END_FILE) {
+            // Do not delete a previous file's checkpoint when another file resumes.
+            pauseCheckpoint = null
             psc.eof()
             updateMediaSession()
         }
