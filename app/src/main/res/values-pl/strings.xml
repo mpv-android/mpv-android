@@ -34,6 +34,7 @@
     <string name="format_seconds">%.1f s</string>
 
     <!-- Less simple strings -->
+    <string name="dialog_edit_externally">Otwórz w innej aplikacji</string>
     <string name="title_speed_dialog">Prędkość odtwarzania</string>
     <string name="error_no_file">Nie podano pliku, zamykanie</string>
     <string name="unsaved_changes">Niezapisane zmiany</string>
