@@ -16,6 +16,7 @@ extern "C" {
 #include "log.h"
 #include "jni_utils.h"
 #include "event.h"
+#include "render.h"
 
 #define ARRAYLEN(a) (sizeof(a)/sizeof(a[0]))
 
@@ -86,6 +87,9 @@ jni_func(void, destroy) {
         ALOGV("mpv destroy called but it's already destroyed");
         return;
     }
+
+    // The render context must be freed before the mpv core is destroyed.
+    mpv_renderer_destroy();
 
     // poke event thread and wait for it to exit
     g_event_thread_request_exit = true;

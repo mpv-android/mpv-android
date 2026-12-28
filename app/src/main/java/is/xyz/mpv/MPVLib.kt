@@ -18,8 +18,10 @@ object MPVLib {
     external fun create(appctx: Context)
     external fun init()
     external fun destroy()
+    external fun setRenderer(gpuNext: Boolean)
     external fun attachSurface(surface: Surface)
     external fun detachSurface()
+    external fun resizeSurface(width: Int, height: Int)
 
     external fun command(cmd: Array<out String>)
 
