@@ -4,6 +4,7 @@
 <resources>
     <!-- Simple strings. -->
     <string name="mpv_activity">mpv</string>
+    <string name="label_share_intent">Reproduzir no mpv</string>
     <string name="title_activity_settings">Configurações</string>
     <string name="dialog_ok">OK</string>
     <string name="dialog_cancel">Cancelar</string>
@@ -12,9 +13,14 @@
     <string name="dialog_no">Não</string>
     <string name="dialog_prev">Anterior</string>
     <string name="dialog_next">Próximo</string>
+    <string name="dialog_reset">Redefinir</string>
     <string name="track_audio">Áudio</string>
     <string name="track_subs">Legendas</string>
     <string name="track_off">Desativado</string>
+    <string name="track_primary">Primária</string>
+    <string name="track_secondary">Secundária</string>
+    <string name="btn_play">Reproduzir</string>
+    <string name="btn_pause">Pausar</string>
     <string name="ui_volume">Volume: %d%%</string>
     <string name="ui_brightness">Brilho: %d%%</string>
     <string name="ui_seek_distance">%1$s\n[%2$s]</string>
@@ -27,14 +33,21 @@
     <!-- Less simple strings -->
     <string name="title_speed_dialog">Velocidade de reprodução</string>
     <string name="error_no_file">Nenhum arquivo indicado, saindo</string>
+    <string name="unsaved_changes">Alterações não salvas</string>
     <string name="notice_file_appended">O arquivo foi anexado à lista de reprodução</string>
+    <string name="notice_file_play">Iniciando a reprodução do(s) arquivo(s)</string>
     <string name="exit_warning_playlist">%d itens na lista de reprodução restantes.\nRealmente quer sair?</string>
     <string name="contrast">Contraste</string>
     <string name="video_brightness">Brilho do vídeo</string>
     <string name="gamma">Gama</string>
     <string name="saturation">Saturação</string>
+    <string name="aspect_ratio">Proporção da tela</string>
     <string name="audio_delay">Atraso de áudio</string>
     <string name="sub_delay">Atraso da legenda</string>
+    <string name="notice_show_all_files">Exibindo todos os arquivos</string>
+    <string name="notice_show_media_files">Exibindo apenas arquivos de mídia</string>
+    <string name="option_remember_choice">Lembrar a escolha na próxima inicialização</string>
+    <string name="uri_invalid_protocol">Protocolo inválido</string>
 
     <!-- Action buttons -->
     <string name="switch_orientation">Alterar Orientação</string>
@@ -45,15 +58,23 @@
     <string name="toggle_stats">Alternar as estatísticas</string>
     <string name="chapter_button">Capítulo</string>
     <string name="sub_seek_button">Buscar por subtítulo</string>
+    <string name="file_picker_old">Seletor de arquivos\n(antigo)</string>
     <string name="action_settings">Configurações</string>
+    <string name="action_playlist">Lista de reprodução</string>
     <string name="action_open_url">Abrir URL</string>
+    <string name="action_open_doc">Abrir documento</string>
+    <string name="action_open_doc_tree">Abrir árvore de documentos</string>
     <string name="action_pick_file">Selecione o arquivo</string>
+    <string name="action_pick_file_old">Selecionar arquivo (antigo)</string>
     <string name="action_external_storage">armazenamento externo</string>
+    <string name="action_toggle_filter">Alternar filtro</string>
 
     <!-- Strings related to Settings -->
     <string name="pref_header_general">Geral</string>
 
     <string name="pref_default_file_manager_path_title">Localização Padrão do Gerenciador de Arquivos</string>
+    <string name="pref_material_you_theming_title">Material You</string>
+    <string name="pref_material_you_theming_summary">Usar cores dinâmicas</string>
 
     <string name="pref_default_audio_language_title">Idioma padrão de áudio</string>
     <string name="pref_default_audio_language_message">Selecione o(s) idioma(s) de áudio a ser(em) selecionado(s) por padrão ao reproduzir um vídeo com múltiplos streams de áudio.\nOs contêineres normalmente usam códigos de duas ou três letras. Os valores múltiplos podem ser delimitados por vírgula.</string>
@@ -69,15 +90,35 @@
 
     <string name="pref_save_position_title">Salvar posição ao sair</string>
     <string name="pref_save_position_summary">Lembrar a posição atual de reprodução ao sair. Quando o mesmo arquivo for reproduzido novamente, retome da posição anterior.</string>
+    <string name="pref_remember_brightness_title">Lembrar o brilho da tela</string>
+    <string name="pref_remember_brightness_summary">Restaurar o último brilho de tela definido ao iniciar o reprodutor.</string>
+    <string name="pref_new_intent_replace_title">Reproduzir novos arquivos imediatamente</string>
+    <string name="pref_new_intent_replace_summary">Ao abrir novos arquivos com o mpv em segundo plano, substituir a lista de reprodução atual em vez de adicioná-los ao final.</string>
 
     <string name="pref_auto_rotation_title">Orientação da tela</string>
     <string name="pref_auto_rotation_summary">Decida em qual orientação o mpv irá reproduzir vídeos, paisagem ou retrato</string>
+    <string name="pref_display_media_title_title">Exibir o título da mídia (vídeos)</string>
+    <string name="pref_display_media_title_summary">Exibir o título ou o nome do arquivo dos vídeos acima dos controles. Arquivos de áudio sempre exibem seus metadados.</string>
+    <string name="pref_bottom_controls_title">Mostrar os controles na parte inferior da tela</string>
+    <string name="pref_no_ui_pause_title">Continuar a reprodução durante pop-ups da interface</string>
+    <string name="pref_no_ui_pause_summary">Continuar a reprodução enquanto houver pop-ups abertos (por exemplo, a janela da lista de reprodução).</string>
+    <string name="pref_playlist_exit_warning_title">Confirmação ao sair da lista de reprodução</string>
+    <string name="pref_playlist_exit_warning_summary">Mostrar uma janela de confirmação antes de sair quando houver uma lista de reprodução carregada.</string>
+    <string name="pref_seek_gesture_smooth_title">Busca mais suave</string>
+    <string name="pref_gesture_horiz_title">Arrastar na horizontal</string>
+    <string name="pref_gesture_vert_left_title">Arrastar na vertical (lado esquerdo)</string>
+    <string name="pref_gesture_vert_right_title">Arrastar na vertical (lado direito)</string>
+    <string name="pref_gesture_tap_left_title">Toque duplo (esquerda)</string>
+    <string name="pref_gesture_tap_center_title">Toque duplo (centro)</string>
+    <string name="pref_gesture_tap_right_title">Toque duplo (direita)</string>
+    <string name="pref_gesture_custom_helptext">Quando um gesto de toque está definido como \"Personalizado\", ele pode ser associado a qualquer comando editando o input.conf. Os códigos de tecla são <b>0x10001</b> (esquerda), <b>0x10002</b> (centro) e <b>0x10003</b> (direita).\nPor exemplo, para avançar 6 segundos:\n\t\t0x10003 no-osd seek 6</string>
 
 
     <string name="pref_header_gestures">Gestos de toque</string>
 
 
     <string name="pref_header_video">Vídeo</string>
+    <string name="pref_header_ui">Interface do usuário</string>
 
     <string name="pref_video_upscale_title">Filtro Upscaling</string>
 
@@ -95,6 +136,8 @@
 
     <string name="pref_video_fastdecode_title">Decodificação de vídeo de baixa qualidade</string>
     <string name="pref_video_fastdecode_summary">Intercambia qualidade por velocidade e, portanto, tem reprodução fluente.\n<b>REDUZ MUITO A QUALIDADE</b></string>
+    <string name="pref_ignore_audio_focus_title">Ignorar o foco de áudio</string>
+    <string name="pref_ignore_audio_focus_summary">Não pausar a reprodução nem reduzir o volume quando outros aplicativos reproduzirem áudio ao mesmo tempo.</string>
 
 
     <string name="pref_header_developer">Desenvolvedor</string>
@@ -103,9 +146,12 @@
     <string name="pref_stats_mode_summary">Selecione quais estatísticas são exibidas</string>
 
     <string name="pref_gpu_debug_title">Ativar a depuração OpenGL</string>
+    <string name="pref_gpu_next_title">Usar gpu-next</string>
+    <string name="pref_gpu_next_summary">Usar o novo backend de renderização de vídeo, baseado na libplacebo.</string>
 
 
     <string name="pref_header_advanced">Avançado</string>
+    <string name="pref_header_about_mpv">Sobre o mpv</string>
 
     <string name="pref_version_info">Informações sobre a versão</string>
 
@@ -114,6 +160,7 @@
 
     <string name="pref_edit_input_conf">Editar input.conf</string>
     <string name="pref_edit_input_conf_message">Você pode editar aqui o input.conf, isto é útil principalmente para os controles remotos de TV e teclados.n\n\Importante: o mpv-android tem algumas teclas codificadas que não podem ser redefinidas aqui, por exemplo, \'j\' para fazer o ciclo das legendas.</string>
+    <string name="scaler_filter">Função de filtro</string>
 
     <!-- Strings used in Settings dialog preferences -->
     <string name="scaler_param1">Param 1</string>
