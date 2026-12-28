@@ -210,7 +210,7 @@
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize"
-            android:theme="@style/FilePickerTheme"
+            android:theme="@style/MainScreen.Starting"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -224,7 +224,7 @@
             android:name=".FilePickerActivity"
             android:configChanges="orientation|screenSize"
             android:screenOrientation="behind"
-            android:theme="@style/FilePickerThemeSpecial"
+            android:theme="@style/FilePickerTheme"
             android:exported="false" />
 
         <activity

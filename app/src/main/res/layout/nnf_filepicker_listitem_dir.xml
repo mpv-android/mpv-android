@@ -24,13 +24,13 @@
         android:adjustViewBounds="true"
         android:scaleType="center"
         app:srcCompat="@drawable/nnf_ic_folder_black_48dp"
-        app:tint="?attr/colorAccent"
+        app:tint="?attr/colorPrimary"
         android:visibility="visible"
         tools:ignore="ContentDescription" />
 
     <TextView
         android:id="@android:id/text1"
-        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
