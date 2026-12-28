@@ -509,6 +509,19 @@ internal object Utils {
     }
 
     /**
+     * Goes to the previous playlist entry, or back to the start if the current file
+     * has already been playing for a while (like most players do).
+     */
+    fun playlistPrev() {
+        val position = MPVLib.getPropertyDouble("time-pos/full") ?: 0.0
+        val seekable = MPVLib.getPropertyBoolean("seekable") ?: false
+        if (seekable && position > PREV_RESTART_LIMIT)
+            MPVLib.command(arrayOf("seek", "0", "absolute"))
+        else
+            MPVLib.command(arrayOf("playlist-prev"))
+    }
+
+    /**
      * Helper method to determine if the device has an extra-large screen. For
      * example, 10" tablets are extra-large.
      */
@@ -541,6 +554,8 @@ internal object Utils {
     }
 
     private const val TAG = "mpv"
+    // seconds after which "previous" restarts the current file
+    private const val PREV_RESTART_LIMIT = 5
 
     // This is used to filter files in the file picker, so it contains just about everything
     // FFmpeg/mpv could possibly read
