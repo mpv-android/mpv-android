@@ -58,8 +58,8 @@ fi
 # fontconfig
 if [ ! -d fontconfig ]; then
 	mkdir fontconfig
-	$WGET https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/${v_fontconfig}/fontconfig-${v_fontconfig}.tar.gz -O - | \
-		tar -xz -C fontconfig --strip-components=1
+	$WGET https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/${v_fontconfig}/fontconfig-${v_fontconfig}.tar.xz -O - | \
+		tar -xJ -C fontconfig --strip-components=1
 fi
 
 # libass
