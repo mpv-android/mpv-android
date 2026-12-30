@@ -31,6 +31,18 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     private var prev = ""
     private var prevData: String? = null
     private var lastPath = ""
+    
+    private fun refreshBookmarkGrid() {
+		if (!this::binding.isInitialized) return
+		binding.bookmarkSlot.removeAllViews()
+		binding.bookmarkSlot.addView(
+			BookmarkUi.buildTopGrid(
+				context = requireContext(),
+				onPlay = { uri -> playFile(uri) },
+				onChanged = { refreshBookmarkGrid() }
+			)
+		)
+	}
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,8 +93,9 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         binding = FragmentMainScreenBinding.bind(view)
 
         Utils.handleInsetsAsPadding(binding.root)
-
-        binding.docBtn.setOnClickListener {
+        refreshBookmarkGrid()
+        
+		binding.docBtn.setOnClickListener {
             try {
                 documentTreeOpener.launch(null)
             } catch (e: ActivityNotFoundException) {
@@ -91,17 +104,27 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
                 binding.docBtn.isEnabled = false
             }
         }
-        binding.urlBtn.setOnClickListener {
-            saveChoice("url")
-            val helper = Utils.OpenUrlDialog(requireContext())
-            with (helper) {
-                builder.setPositiveButton(R.string.dialog_ok) { _, _ ->
-                    playFile(helper.text)
-                }
-                builder.setNegativeButton(R.string.dialog_cancel) { dialog, _ -> dialog.cancel() }
-                create().show()
-            }
-        }
+
+		binding.urlBtn.setOnClickListener {
+			saveChoice("url")
+			val helper = Utils.OpenUrlDialog(requireContext())
+			with (helper) {
+				builder.setPositiveButton(R.string.dialog_ok) { _, _ ->
+					playFile(helper.text)
+				}
+				builder.setNeutralButton("Save") { _, _ ->
+					BookmarkUi.showAddDialog(
+						requireContext(),
+						prefillUri = helper.text,
+						defaultPinned = BookmarkStore.load(requireContext()).count { it.pinned } < 3,
+						onSaved = { refreshBookmarkGrid() }
+					)
+				}
+				builder.setNegativeButton(R.string.dialog_cancel) { dialog, _ -> dialog.cancel() }
+				create().show()
+			}
+		}
+		
         binding.filepickerBtn.setOnClickListener {
             saveChoice("file")
             val i = Intent(context, FilePickerActivity::class.java)
@@ -140,9 +163,6 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         // phone screens are too small to show the action buttons alongside the logo
-        if (!Utils.isXLargeTablet(requireContext())) {
-            binding.logo.isVisible = newConfig.orientation != Configuration.ORIENTATION_LANDSCAPE
-        }
     }
 
     override fun onResume() {
@@ -154,6 +174,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
         firstRun = false
         returningFromPlayer = false
+        refreshBookmarkGrid()
     }
 
     private fun saveChoice(type: String, data: String? = null) {

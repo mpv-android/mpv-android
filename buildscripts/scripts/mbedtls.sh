@@ -28,6 +28,7 @@ fi
 opts=(
 	# prevent linking with -lpthread, which does not exist on Android
 	'THREADING=bionic'
+	'CFLAGS=-fPIC'
 )
 make "${opts[@]}" -j$cores no_test
 make "${opts[@]}" DESTDIR="$prefix_dir" install

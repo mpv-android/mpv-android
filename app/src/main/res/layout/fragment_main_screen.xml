@@ -7,13 +7,11 @@
     android:orientation="vertical"
     android:padding="24dp">
 
-    <ImageView
-        android:id="@+id/logo"
+    <FrameLayout
+        android:id="@+id/bookmarkSlot"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="3"
-        android:contentDescription="@string/mpv_activity"
-        app:srcCompat="@drawable/mpv_logo" />
+        android:layout_weight="3" />
 
     <!-- FIXME this could look better -->
     <LinearLayout
