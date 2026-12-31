@@ -24,14 +24,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     private lateinit var documentTreeOpener: ActivityResultLauncher<Uri?>
     private lateinit var filePickerLauncher: ActivityResultLauncher<Intent>
     private lateinit var playerLauncher: ActivityResultLauncher<Intent>
-
-    private var firstRun = false
-    private var returningFromPlayer = false
-
-    private var prev = ""
-    private var prevData: String? = null
-    private var lastPath = ""
-    
+  
     private fun refreshBookmarkGrid() {
 		if (!this::binding.isInitialized) return
 		binding.bookmarkSlot.removeAllViews()
@@ -46,13 +39,11 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        firstRun = savedInstanceState == null
 
         documentTreeOpener = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) {
             it?.let { root ->
                 requireContext().contentResolver.takePersistableUriPermission(
                     root, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                saveChoice("doc", root.toString())
 
                 val i = Intent(context, FilePickerActivity::class.java)
                 i.putExtra("skip", FilePickerActivity.DOC_PICKER)
@@ -65,9 +56,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             if (it.resultCode != Activity.RESULT_OK) {
                 return@registerForActivityResult
             }
-            it.data?.getStringExtra("last_path")?.let { path ->
-                lastPath = path
-            }
+
             it.data?.getStringExtra("path")?.let { path ->
                 playFile(path)
                 return@registerForActivityResult
@@ -84,7 +73,6 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
         playerLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             // we don't care about the result but remember that we've been here
-            returningFromPlayer = true
             Log.v(TAG, "returned from player ($it)")
         }
     }
@@ -106,7 +94,6 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
 
 		binding.urlBtn.setOnClickListener {
-			saveChoice("url")
 			val helper = Utils.OpenUrlDialog(requireContext())
 			with (helper) {
 				builder.setPositiveButton(R.string.dialog_ok) { _, _ ->
@@ -126,16 +113,12 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
 		}
 		
         binding.filepickerBtn.setOnClickListener {
-            saveChoice("file")
             val i = Intent(context, FilePickerActivity::class.java)
             i.putExtra("skip", FilePickerActivity.FILE_PICKER)
             i.putExtra("allow_dir", true)
-            if (lastPath != "")
-                i.putExtra("default_path", lastPath)
             filePickerLauncher.launch(i)
         }
         binding.settingsBtn.setOnClickListener {
-            saveChoice("") // will reset
             startActivity(Intent(context, PreferenceActivity::class.java))
         }
 
